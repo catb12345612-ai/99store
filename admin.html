@@ -46,8 +46,8 @@
       --bg-mesh-3: rgba(184, 147, 82, 0.14);
       --bg-mesh-4: rgba(214, 203, 184, 0.28);
       --glass-surface: rgba(255, 255, 255, 0.76);
-      --glass-surface-strong: rgba(255, 255, 255, 0.92);
-      --glass-border: rgba(255, 255, 255, 0.82);
+      --glass-surface-strong: rgba(255, 255, 255, 0.94);
+      --glass-border: rgba(255, 255, 255, 0.84);
       --glass-hairline: rgba(20, 20, 19, 0.09);
       --glass-shadow: 0 10px 28px -12px rgba(20, 20, 19, 0.1), 0 1px 2px rgba(20, 20, 19, 0.04);
       --glass-shadow-hover: 0 16px 34px -14px rgba(20, 20, 19, 0.15), 0 2px 6px rgba(184, 147, 82, 0.16);
@@ -132,7 +132,7 @@
     .thin-scroll::-webkit-scrollbar-thumb { background: rgba(20, 20, 19, 0.18); border-radius: 99px; }
 
     .glass-header {
-      background: rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(20px) saturate(165%);
       -webkit-backdrop-filter: blur(20px) saturate(165%);
       border-bottom: 1px solid var(--glass-hairline);
@@ -156,22 +156,22 @@
     }
 
     .glass-card {
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.8);
       backdrop-filter: blur(12px) saturate(145%);
       -webkit-backdrop-filter: blur(12px) saturate(145%);
-      border: 1px solid rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.88);
       box-shadow: var(--glass-shadow);
       transition: transform 150ms var(--ease-standard), box-shadow 150ms var(--ease-standard), border-color 150ms var(--ease-standard), background-color 150ms var(--ease-standard);
     }
     .glass-card:hover {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       border-color: rgba(184, 147, 82, 0.6);
       box-shadow: var(--glass-shadow-hover);
       transform: translateY(-1px);
     }
 
     .glass-input {
-      background: rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.86);
       border: 1px solid rgba(20, 20, 19, 0.14);
       transition: border-color 140ms var(--ease-standard), background-color 140ms var(--ease-standard), box-shadow 140ms var(--ease-standard);
     }
@@ -182,17 +182,9 @@
       outline: none;
     }
 
-    .btn-primary-cta {
-      background-color: var(--accent-cta);
-      color: #FFFFFF;
-    }
-    .btn-primary-cta:hover {
-      background-color: var(--accent-cta-hover);
-    }
-
-    .bg-theme-accent {
-      background-color: var(--accent-primary);
-    }
+    .btn-primary-cta { background-color: var(--accent-cta); color: #FFFFFF; }
+    .btn-primary-cta:hover { background-color: var(--accent-cta-hover); }
+    .bg-theme-accent { background-color: var(--accent-primary); }
 
     button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
       outline: 2px solid var(--accent-champagne-dark);
@@ -243,7 +235,7 @@
   <!-- TOAST CONTAINER -->
   <div id="toastContainer" role="status" aria-live="polite" class="fixed top-4 right-4 z-[95] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-  <!-- HIDDEN ADMIN PIN LOCK OVERLAY -->
+  <!-- HIDDEN ADMIN PIN LOCK OVERLAY (WITH RATE-LIMIT LOCKOUT SECURITY) -->
   <div id="pinOverlay" class="fixed inset-0 bg-obsidian/70 backdrop-blur-xl z-[85] hidden items-center justify-center p-4">
     <div class="glass-panel-strong rounded-3xl w-full max-w-xs p-6 text-center space-y-5">
       <div class="w-12 h-12 rounded-2xl bg-theme-accent text-champagne mx-auto flex items-center justify-center font-editorial text-2xl font-bold shadow-md">99</div>
@@ -257,7 +249,7 @@
         <span class="w-3.5 h-3.5 rounded-full border border-obsidian/40 bg-white/80"></span>
         <span class="w-3.5 h-3.5 rounded-full border border-obsidian/40 bg-white/80"></span>
       </div>
-      <p id="pinErrorMsg" role="alert" class="text-xs text-red-700 font-medium hidden">Incorrect PIN. Default is 9900.</p>
+      <p id="pinErrorMsg" role="alert" class="text-xs text-red-700 font-semibold hidden">Incorrect PIN.</p>
       <div class="grid grid-cols-3 gap-2.5 text-sm font-semibold">
         <button data-pin="1" class="pin-key min-h-[44px] rounded-xl bg-white/85 hover:bg-white border border-obsidian/10">1</button>
         <button data-pin="2" class="pin-key min-h-[44px] rounded-xl bg-white/85 hover:bg-white border border-obsidian/10">2</button>
@@ -302,10 +294,10 @@
             <p class="text-[11px] text-charcoal/75 truncate flex items-center gap-1.5 leading-tight">
               <span id="headerStorePhone">+91 78427 45676</span>
               <span class="text-obsidian/20">|</span>
-              <span id="syncStatusPill" class="inline-flex items-center gap-1 font-medium text-emerald-800">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                Connecting...
-              </span>
+              <button id="syncStatusPill" type="button" title="Tap to force sync queued offline bills" class="inline-flex items-center gap-1 font-semibold text-amber-800 hover:underline">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+                <span>Offline Local Mode</span>
+              </button>
             </p>
           </div>
         </div>
@@ -340,7 +332,7 @@
             <i data-lucide="shield-check" class="w-3.5 h-3.5 text-champagneDark"></i>
             <span class="hidden sm:inline" id="adminLockBtnText">Admin</span>
           </button>
-          <button id="btnSupportTop" class="inline-flex items-center justify-center w-8 h-8 rounded-xl border border-obsidian/10 bg-white/80 hover:bg-white text-obsidian" title="Help &amp; Shortcuts" aria-label="Help and Support">
+          <button id="btnSupportTop" class="inline-flex items-center justify-center w-8 h-8 rounded-xl border border-obsidian/10 bg-white/80 hover:bg-white text-obsidian" title="Help, Shortcuts &amp; Security Audit" aria-label="Help and Support">
             <i data-lucide="life-buoy" class="w-4 h-4 text-champagneDark"></i>
           </button>
         </div>
@@ -363,9 +355,8 @@
       <!-- ==================== TAB 1: COUNTER BILLING (ZERO-SCROLL DESKTOP VIEWPORT) ==================== -->
       <section id="tab-billing" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:h-[calc(100vh-4.75rem)] lg:overflow-hidden">
 
-        <!-- Left: Catalog & Search (Internally Scrollable on Desktop) -->
+        <!-- Left: Catalog & Search -->
         <div class="lg:col-span-6 xl:col-span-7 flex flex-col gap-2.5 min-w-0 lg:h-full lg:overflow-hidden">
-          <!-- Search + Tier + Quick Add -->
           <div class="glass-panel rounded-2xl p-2.5 flex flex-col sm:flex-row gap-2 items-stretch sm:items-center justify-between shrink-0">
             <div class="relative flex-1">
               <i data-lucide="search" class="w-4 h-4 text-charcoal/60 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
@@ -398,7 +389,7 @@
         <div id="posCartWrapper" class="lg:col-span-6 xl:col-span-5 glass-panel rounded-3xl flex flex-col lg:h-full lg:overflow-hidden">
 
           <!-- Compact Cart Header -->
-          <div class="px-4 py-2.5 border-b border-obsidian/10 bg-white/60 flex items-center justify-between gap-2 shrink-0">
+          <div class="px-4 py-2 border-b border-obsidian/10 bg-white/60 flex items-center justify-between gap-2 shrink-0">
             <div class="flex items-center gap-2 min-w-0">
               <h2 class="font-editorial text-xl font-bold text-obsidian leading-none">Counter Bill</h2>
               <span id="billAnalysisPill" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100/90 text-emerald-900 text-[11px] font-semibold truncate">
@@ -406,16 +397,16 @@
               </span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <input id="billOrderDate" type="date" aria-label="Bill date" class="glass-input px-2 py-1 rounded-lg text-[11px] font-medium w-[114px]" />
+              <input id="billOrderDate" type="date" aria-label="Bill date" class="glass-input px-2 py-1 rounded-lg text-[11px] font-medium w-[112px]" />
               <input id="billOrderTime" type="time" aria-label="Bill time" class="glass-input px-1.5 py-1 rounded-lg text-[11px] font-medium w-[78px]" />
             </div>
           </div>
 
-          <!-- Scrollable Cart Items Area (Never Pushes Checkout Dock Off-Screen) -->
-          <div id="posCartItems" class="divide-y divide-obsidian/10 flex-1 min-h-[120px] max-h-[300px] lg:max-h-none overflow-y-auto thin-scroll px-4 py-1 bg-white/20"></div>
+          <!-- Scrollable Cart Items Area -->
+          <div id="posCartItems" class="divide-y divide-obsidian/10 flex-1 min-h-[100px] max-h-[280px] lg:max-h-none overflow-y-auto thin-scroll px-4 py-1 bg-white/20"></div>
 
-          <!-- Compact Tax / GST Bar (Inspired by Reference Screenshot) -->
-          <div class="px-3.5 py-2 border-t border-obsidian/10 bg-amber-50/60 shrink-0 space-y-1.5">
+          <!-- Compact Tax / GST Bar -->
+          <div class="px-3.5 py-1.5 border-t border-obsidian/10 bg-amber-50/65 shrink-0 space-y-1.5">
             <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
               <span class="font-semibold text-charcoal">GST:</span>
               <select id="billGstPreset" aria-label="Tax / GST Option" class="glass-input px-2 py-1 rounded-lg text-[11px] font-semibold">
@@ -440,12 +431,11 @@
             </div>
           </div>
 
-          <!-- ALWAYS-VISIBLE CHECKOUT DOCK (No Scrolling Needed!) -->
-          <div class="p-3 border-t border-obsidian/10 bg-white/80 shrink-0 space-y-2.5">
+          <!-- ALWAYS-VISIBLE CHECKOUT DOCK -->
+          <div class="p-3 border-t border-obsidian/10 bg-white/85 shrink-0 space-y-2">
 
             <!-- Row 1: Customer + Discount + Cash Return | Net Payable + Payment Mode -->
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-stretch">
-              <!-- Customer, Discount & Cash Return -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-stretch">
               <div class="sm:col-span-6 space-y-1.5">
                 <div class="grid grid-cols-2 gap-1.5">
                   <input id="billCustomerName" type="text" placeholder="Customer Name" class="glass-input px-2.5 py-1.5 rounded-xl text-xs" />
@@ -459,11 +449,9 @@
                       <option value="percent">%</option>
                     </select>
                   </div>
-                  <div class="flex items-center gap-1">
-                    <input id="billCashGiven" type="number" min="0" step="1" placeholder="Cash Given" class="glass-input w-full px-2 py-1.5 rounded-xl text-xs font-semibold" />
-                  </div>
+                  <input id="billCashGiven" type="number" min="0" step="1" placeholder="Cash Given" class="glass-input w-full px-2 py-1.5 rounded-xl text-xs font-semibold" />
                 </div>
-                <div class="flex items-center justify-between gap-1 text-[11px] px-1">
+                <div class="flex items-center justify-between gap-1 text-[11px] px-0.5">
                   <span class="font-semibold text-charcoal/80">Return: <strong id="cashReturnVal" class="text-emerald-800">₹0</strong></span>
                   <div class="flex items-center gap-1">
                     <button type="button" data-cash-quick="exact" class="cash-quick-btn px-1.5 py-0.5 rounded bg-ivory hover:bg-champagne/25 font-semibold text-[10px]">Exact</button>
@@ -475,7 +463,7 @@
               </div>
 
               <!-- Net Payable Grand Total + Payment Mode -->
-              <div class="sm:col-span-6 rounded-2xl bg-white/90 border border-obsidian/12 p-2.5 flex flex-col justify-between gap-1.5 shadow-2xs">
+              <div class="sm:col-span-6 rounded-2xl bg-white/95 border border-obsidian/12 p-2.5 flex flex-col justify-between gap-1.5 shadow-2xs">
                 <div class="flex items-baseline justify-between gap-1">
                   <span class="text-[10px] font-bold uppercase tracking-wider text-charcoal/70">Net Payable</span>
                   <span class="text-[11px] text-charcoal/75" id="summarySubCompact">Sub ₹0</span>
@@ -489,7 +477,6 @@
                     <option value="Failed">Failed</option>
                   </select>
                 </div>
-                <!-- Payment Mode Segmented Buttons -->
                 <div class="grid grid-cols-3 gap-1 p-0.5 rounded-xl bg-ivory/80 border border-obsidian/10" id="paymentModeGroup">
                   <button type="button" data-mode="Cash" class="pay-mode-btn py-1 rounded-lg text-[11px] font-semibold bg-theme-accent text-white">Cash</button>
                   <button type="button" data-mode="UPI" class="pay-mode-btn py-1 rounded-lg text-[11px] font-semibold text-charcoal hover:bg-white">UPI</button>
@@ -498,7 +485,7 @@
               </div>
             </div>
 
-            <!-- Split Payment Inputs (Only when Split is active) -->
+            <!-- Split Payment Inputs -->
             <div id="splitPaymentBox" class="hidden grid grid-cols-2 gap-2 px-2.5 py-1.5 rounded-xl bg-ivory/75 border border-obsidian/10">
               <div class="flex items-center gap-1.5">
                 <label for="splitCashInput" class="text-[11px] font-semibold text-charcoal shrink-0">Cash ₹</label>
@@ -512,13 +499,13 @@
 
             <div id="paymentFailedBanner" role="alert" class="hidden px-2.5 py-1.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-[11px] font-semibold flex items-center gap-1.5">
               <i data-lucide="alert-triangle" class="w-3.5 h-3.5 shrink-0"></i>
-              <span>Payment marked FAILED — will be flagged in Bills &amp; Dashboard.</span>
+              <span>Payment marked FAILED — flagged in Bills &amp; Dashboard.</span>
             </div>
 
             <!-- Row 2: Paper Size Pills (85mm / 55mm / A4) + Preview + Auto-WhatsApp -->
-            <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-2xl bg-white/85 border border-obsidian/10">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-2xl bg-white/90 border border-obsidian/10">
               <div class="flex items-center gap-1" id="paperSizePillGroup">
-                <span class="text-[10px] font-bold uppercase text-charcoal/70 mr-1">Bill Size:</span>
+                <span class="text-[10px] font-bold uppercase text-charcoal/70 mr-0.5">Size:</span>
                 <button type="button" data-paper="85mm" class="paper-pill-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-800 text-white">85mm</button>
                 <button type="button" data-paper="55mm" class="paper-pill-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white border border-obsidian/15 text-charcoal hover:bg-ivory">55mm</button>
                 <button type="button" data-paper="A4" class="paper-pill-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white border border-obsidian/15 text-charcoal hover:bg-ivory">A4</button>
@@ -528,45 +515,55 @@
                   <input id="billAutoWhatsApp" type="checkbox" checked class="w-3.5 h-3.5 accent-emerald-700 rounded" />
                   <span>Auto WA</span>
                 </label>
-                <button id="btnPreviewBill" type="button" class="inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 text-xs font-bold">
+                <button id="btnPreviewBill" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 text-[11px] font-bold">
                   <i data-lucide="eye" class="w-3.5 h-3.5"></i>
                   <span>Preview (F6)</span>
                 </button>
               </div>
             </div>
 
-            <!-- Row 3: Primary CTA + Secondary Counter Action Buttons -->
-            <div class="space-y-1.5">
-              <button id="btnSaveAndPrint" type="button" class="btn-primary-cta w-full py-2.5 rounded-2xl text-xs sm:text-sm font-bold tracking-wide flex items-center justify-center gap-2 shadow-md">
+            <!-- Row 3: TWO CLEAR SAVE BUTTONS (Save & Print [F9] + Save Only [F10]) -->
+            <div class="grid grid-cols-12 gap-1.5">
+              <button id="btnSaveAndPrint" type="button" class="col-span-8 btn-primary-cta py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-bold tracking-wide flex items-center justify-center gap-1.5 shadow-md">
                 <i data-lucide="printer" class="w-4 h-4"></i>
-                <span>CLEAR BILL &amp; PRINT RECEIPT [F9]</span>
+                <span>SAVE &amp; PRINT [F9]</span>
               </button>
+              <button id="btnSaveOnly" type="button" class="col-span-4 py-2.5 px-2 rounded-2xl bg-theme-accent hover:opacity-90 text-white text-xs font-bold flex items-center justify-center gap-1 shadow-sm" title="Save bill & clear counter without printing">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-champagne"></i>
+                <span>Save [F10]</span>
+              </button>
+            </div>
 
-              <div class="grid grid-cols-5 gap-1.5">
-                <button id="btnPreviewUpiQr" type="button" class="col-span-2 py-2 px-2 rounded-xl bg-amber-400/90 hover:bg-amber-400 text-obsidian text-[11px] font-bold flex items-center justify-center gap-1 shadow-2xs">
-                  <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
-                  <span>Show QR</span>
-                </button>
-                <button id="btnBillIntoKhata" type="button" class="col-span-3 py-2 px-2 rounded-xl bg-amber-500/90 hover:bg-amber-500 text-obsidian text-[11px] font-bold flex items-center justify-center gap-1 shadow-2xs">
-                  <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
-                  <span>Bill into Khata</span>
-                </button>
-              </div>
+            <!-- Row 4: TWO EASY WHATSAPP OPTIONS (Direct Text + UPI Pay Link | QR Bill Image) + Show QR + Khata -->
+            <div class="grid grid-cols-4 gap-1.5">
+              <button id="btnWhatsAppShare" type="button" class="py-2 px-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center justify-center gap-1 shadow-2xs" title="Send itemized bill + exact UPI pay link & QR link on WhatsApp">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                <span>WA Bill</span>
+              </button>
+              <button id="btnWhatsAppQrImage" type="button" class="py-2 px-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-950 text-[11px] font-bold flex items-center justify-center gap-1" title="Share / Download Bill Image with Exact UPI Scanner QR">
+                <i data-lucide="qr-code" class="w-3.5 h-3.5 text-emerald-800"></i>
+                <span>WA QR Img</span>
+              </button>
+              <button id="btnPreviewUpiQr" type="button" class="py-2 px-1.5 rounded-xl bg-amber-400/90 hover:bg-amber-400 text-obsidian text-[11px] font-bold flex items-center justify-center gap-1">
+                <i data-lucide="scan-line" class="w-3.5 h-3.5"></i>
+                <span>Show QR</span>
+              </button>
+              <button id="btnBillIntoKhata" type="button" class="py-2 px-1.5 rounded-xl bg-amber-500/90 hover:bg-amber-500 text-obsidian text-[11px] font-bold flex items-center justify-center gap-1">
+                <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                <span>Khata</span>
+              </button>
+            </div>
 
-              <div class="grid grid-cols-3 gap-1.5">
-                <button id="btnWhatsAppShare" type="button" class="py-1.5 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-[11px] font-bold flex items-center justify-center gap-1">
-                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-                  <span>WhatsApp</span>
-                </button>
-                <button id="btnHoldBill" type="button" class="py-1.5 px-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-[11px] font-bold flex items-center justify-center gap-1">
-                  <i data-lucide="pause-circle" class="w-3.5 h-3.5"></i>
-                  <span>Hold (F4)</span>
-                </button>
-                <button id="btnClearCart" type="button" class="py-1.5 px-2 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-800 text-[11px] font-bold flex items-center justify-center gap-1">
-                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                  <span>Reset</span>
-                </button>
-              </div>
+            <!-- Row 5: Hold & Reset -->
+            <div class="grid grid-cols-2 gap-1.5">
+              <button id="btnHoldBill" type="button" class="py-1.5 px-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-[11px] font-bold flex items-center justify-center gap-1">
+                <i data-lucide="pause-circle" class="w-3.5 h-3.5"></i>
+                <span>Hold Bill (F4)</span>
+              </button>
+              <button id="btnClearCart" type="button" class="py-1.5 px-2 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-800 text-[11px] font-bold flex items-center justify-center gap-1">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>Clear / Reset</span>
+              </button>
             </div>
           </div>
         </div>
@@ -759,12 +756,12 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 4: SAVED IN-STORE BILLS ==================== -->
+      <!-- ==================== TAB 4: SAVED IN-STORE BILLS (WITH DAILY CLEARANCE) ==================== -->
       <section id="tab-bills" class="tab-panel hidden space-y-5">
-        <div class="glass-panel rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="glass-panel rounded-3xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
             <h2 class="font-editorial text-2xl font-semibold">Saved Counter Bills</h2>
-            <p class="text-xs text-charcoal/75 mt-0.5">Filter by date or payment status, preview/reprint 55mm/85mm/A4 receipts, send on WhatsApp, or void returns.</p>
+            <p class="text-xs text-charcoal/75 mt-0.5">Filter by date or status, reprint 55mm/85mm/A4 receipts, send WhatsApp UPI scanner, void returns, or run daily bill clearance.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <input id="ordersSearchFilter" type="text" placeholder="Search bill # or customer..." class="glass-input px-3 py-2 rounded-xl text-xs w-44" />
@@ -776,20 +773,23 @@
               <option value="Pending">Pending</option>
               <option value="Failed">Failed</option>
             </select>
-            <button id="btnOrdersExportExcel" class="px-4 py-2 rounded-xl bg-theme-accent text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm">
-              <i data-lucide="file-spreadsheet" class="w-4 h-4 text-champagne"></i> Daily Excel (.csv)
+            <button id="btnOrdersExportExcel" class="px-3.5 py-2 rounded-xl bg-theme-accent text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4 text-champagne"></i> Daily Excel
+            </button>
+            <button id="btnClearDailyBills" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="trash-2" class="w-4 h-4"></i> Clear Daily Bills
             </button>
           </div>
         </div>
         <div id="ordersListContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
       </section>
 
-      <!-- ==================== TAB 5: EXECUTIVE DASHBOARD ==================== -->
+      <!-- ==================== TAB 5: EXECUTIVE DASHBOARD (WITH DAILY DASHBOARD CLEARANCE) ==================== -->
       <section id="tab-dashboard" class="tab-panel hidden space-y-5">
         <div class="glass-panel rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="font-editorial text-2xl font-semibold">Executive Store Dashboard</h2>
-            <p class="text-xs text-charcoal/75">Live counter sales, cash/UPI breakdown, low-stock alerts, and day-end Z-Report printing.</p>
+            <p class="text-xs text-charcoal/75">Live counter sales, cash/UPI breakdown, low-stock alerts, Z-Report printing &amp; PIN-protected Day-End Dashboard Clearance.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button id="btnPrintDaySummary" class="px-3.5 py-2 rounded-xl bg-theme-accent text-white text-xs font-semibold inline-flex items-center gap-1.5">
@@ -797,6 +797,9 @@
             </button>
             <button id="btnDashDownloadBackup" class="px-3.5 py-2 rounded-xl border border-obsidian/15 bg-white/85 hover:bg-white text-xs font-semibold inline-flex items-center gap-1.5">
               <i data-lucide="download" class="w-4 h-4 text-emerald-700"></i> Daily Excel + JSON Backup
+            </button>
+            <button id="btnClearDashboardDaily" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> Clear Daily Dashboard
             </button>
           </div>
         </div>
@@ -877,14 +880,37 @@
             </div>
           </div>
         </div>
+
+        <!-- Security & Architecture Boundary Audit Log -->
+        <div class="glass-panel rounded-3xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="font-editorial text-xl font-semibold">Security &amp; Sync Audit Trail</h3>
+              <p class="text-xs text-charcoal/70">Consolidated boundary events: Admin auth, offline sync recovery, voids &amp; daily clearances.</p>
+            </div>
+            <span id="auditQueueBadge" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-semibold">0 queued</span>
+          </div>
+          <div class="overflow-x-auto max-h-56 overflow-y-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-obsidian/10 text-xs font-semibold text-charcoal/70">
+                  <th class="py-2 px-2">Time</th>
+                  <th class="py-2 px-2">Event</th>
+                  <th class="py-2 px-2">Details</th>
+                </tr>
+              </thead>
+              <tbody id="auditLogBody" class="divide-y divide-obsidian/10"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
       <!-- ==================== TAB 6: SETTINGS ==================== -->
       <section id="tab-settings" class="tab-panel hidden max-w-3xl mx-auto">
         <div class="glass-panel rounded-3xl p-6 space-y-5">
           <div>
-            <h2 class="font-editorial text-2xl font-semibold">Store, Theme, PIN &amp; Printer Settings</h2>
-            <p class="text-xs text-charcoal/75 mt-0.5">Synced with Firebase Realtime Database (baba99store).</p>
+            <h2 class="font-editorial text-2xl font-semibold">Store, Theme, Security &amp; Printer Settings</h2>
+            <p class="text-xs text-charcoal/75 mt-0.5">Synced with Firebase Realtime Database (baba99store) with offline auto-recovery.</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
@@ -923,10 +949,14 @@
               <input id="setAdminPin" type="password" maxlength="4" inputmode="numeric" class="glass-input w-full px-3 py-2.5 rounded-xl" />
             </div>
             <div>
+              <label for="setAutoLockMin" class="block font-semibold mb-1">Admin Auto-Lock Timer (minutes, 0 = off)</label>
+              <input id="setAutoLockMin" type="number" min="0" max="120" class="glass-input w-full px-3 py-2.5 rounded-xl" />
+            </div>
+            <div>
               <label for="setGstin" class="block font-semibold mb-1">Store GSTIN (printed when checked)</label>
               <input id="setGstin" type="text" placeholder="Optional 15-digit GSTIN" class="glass-input w-full px-3 py-2.5 rounded-xl uppercase" />
             </div>
-            <div>
+            <div class="sm:col-span-2">
               <label for="setAddress" class="block font-semibold mb-1">Store address</label>
               <input id="setAddress" type="text" class="glass-input w-full px-3 py-2.5 rounded-xl" />
             </div>
@@ -948,7 +978,7 @@
           </div>
 
           <div class="pt-4 flex flex-wrap items-center justify-between gap-3 border-t border-obsidian/10">
-            <p class="text-xs text-charcoal/75">Bill &amp; WhatsApp Footer Credit: <strong>Developed by @syedzeeshaanali07</strong></p>
+            <p class="text-xs text-charcoal/75">Receipt &amp; WhatsApp Footer Credit: <strong>Developed by @syedzeeshaanali07</strong></p>
             <button id="btnSaveSettings" class="px-5 py-2.5 rounded-xl bg-theme-accent text-white text-xs font-semibold shadow-sm">Save Settings</button>
           </div>
         </div>
@@ -957,7 +987,7 @@
     </main>
   </div>
 
-  <!-- FIREBASE & APPLICATION LOGIC (OFFLINE-FIRST BOOT) -->
+  <!-- FIREBASE, OFFLINE SYNC QUEUE, SECURITY & APPLICATION LOGIC -->
   <script>
     const firebaseConfig = {
       apiKey: "AIzaSyAJvAW8rx-p6a-n0x4UmqvxegiP0T_JLuQ",
@@ -969,6 +999,7 @@
       measurementId: "G-9P4PW0EPKN"
     };
 
+    // Developer Web Scanner appears ONLY on printed paper receipts; WhatsApp uses only the credit text.
     const DEV_PORTFOLIO_URL = "https://catb12345612-ai.github.io/Syed-Zeeshaan-Ali-High-Fledged-Engineering-And-Digital-Tech-Solutions-Site/";
     const DEV_CREDIT_TEXT = "Developed by @syedzeeshaanali07";
 
@@ -977,6 +1008,8 @@
     let fbSetFn = null;
     let fbUpdateFn = null;
     let fbOnValueFn = null;
+    let fbConnected = false;
+    let isFlushingQueue = false;
 
     const CATEGORY_LIST = [
       ["Plastic Household", ["Plastic mug","Small plastic bucket","Plastic tumbler","Plastic plate","Plastic bowl","Plastic tray","Plastic basket","Clothes hanger","Clothes clips","Plastic stool","Small dustbin","Plastic tub","Plastic basin","Plastic jug","Water bottle","Fridge bottle","Plastic jar","Storage container","Soap case","Toothbrush holder","Plastic funnel","Plastic scoop","Plastic strainer","Plastic colander","Plastic ice tray","Plastic egg holder","Plastic chopping board","Plastic spoon","Plastic ladle","Plastic spatula"]],
@@ -1015,6 +1048,7 @@
       address: "Main Market Road",
       upiId: "7842745676@ybl",
       adminPin: "9900",
+      autoLockMin: 15,
       pinOnStartup: false,
       gstEnabled: false,
       gstin: "",
@@ -1024,32 +1058,32 @@
       developerCredit: DEV_CREDIT_TEXT
     };
 
-    const LS_KEY = "baba99_pos_state_v3";
-    function loadLocalState() {
+    const LS_KEY = "baba99_pos_state_v4";
+    const LS_QUEUE_KEY = "baba99_offline_sync_queue_v1";
+    const LS_AUDIT_KEY = "baba99_security_audit_v1";
+
+    function loadJSON(key, fallback = null) {
       try {
-        const raw = localStorage.getItem(LS_KEY) || localStorage.getItem("baba99_pos_state_v2") || localStorage.getItem("baba99_pos_state_v1");
-        if (raw) return JSON.parse(raw);
-      } catch (_) {}
-      return null;
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) { return fallback; }
     }
-    function saveLocalState() {
-      try {
-        localStorage.setItem(LS_KEY, JSON.stringify({
-          settings: state.settings,
-          inventory: state.inventory,
-          bills: state.bills,
-          heldBills: state.heldBills,
-          stockLogs: state.stockLogs
-        }));
-      } catch (_) {}
+    function saveJSON(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
     }
 
-    const saved = loadLocalState();
+    const saved = loadJSON(LS_KEY) || loadJSON("baba99_pos_state_v3") || loadJSON("baba99_pos_state_v2") || loadJSON("baba99_pos_state_v1");
+    let offlineQueue = loadJSON(LS_QUEUE_KEY, []);
+    let auditLogs = loadJSON(LS_AUDIT_KEY, []);
+
     const state = {
       activeTab: "billing",
       adminUnlocked: false,
-      pendingAdminTab: null,
+      pendingAdminAction: null,
       pinBuffer: "",
+      pinFailCount: 0,
+      pinLockedUntil: 0,
+      lastAdminActivity: Date.now(),
       selectedCategory: "All",
       searchQuery: "",
       priceTier: "retail",
@@ -1063,6 +1097,31 @@
       stockLogs: saved?.stockLogs || {},
       charts: { pay: null, cat: null }
     };
+
+    function saveLocalState() {
+      saveJSON(LS_KEY, {
+        settings: state.settings,
+        inventory: state.inventory,
+        bills: state.bills,
+        heldBills: state.heldBills,
+        stockLogs: state.stockLogs
+      });
+    }
+
+    // Consolidated Architecture-Boundary Telemetry / Security Audit Bus (DRY payload, bounded storage)
+    const SESSION_ID = "sess_" + Math.random().toString(36).slice(2, 8);
+    function emitBoundaryEvent(eventType, detail) {
+      const entry = {
+        sessionId: SESSION_ID,
+        timestamp: new Date().toISOString(),
+        type: eventType,
+        detail: String(detail || "")
+      };
+      auditLogs.unshift(entry);
+      if (auditLogs.length > 80) auditLogs = auditLogs.slice(0, 80);
+      saveJSON(LS_AUDIT_KEY, auditLogs);
+      if (state.activeTab === "dashboard") renderAuditLogs();
+    }
 
     const DEV_QR_SRC = window.QRious
       ? new QRious({ value: DEV_PORTFOLIO_URL, size: 130, level: "M" }).toDataURL()
@@ -1084,7 +1143,7 @@
       el.className = `pointer-events-auto px-4 py-2.5 rounded-2xl border shadow-lg text-xs font-semibold ${colors[type] || colors.info}`;
       el.textContent = msg;
       $("toastContainer").appendChild(el);
-      setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 2800);
+      setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 2900);
     }
 
     function openModal(html) {
@@ -1102,98 +1161,87 @@
       if (e.target === $("modalBackdrop")) closeModal();
     });
 
-    // Hidden Admin PIN Logic
-    function updateAdminUI() {
-      const badge = $("adminBadge");
-      const lockText = $("adminLockBtnText");
-      if (state.adminUnlocked) {
-        badge.innerHTML = `<i data-lucide="unlock" class="w-3 h-3 text-emerald-700"></i><span>Admin Open</span>`;
-        lockText.textContent = "Lock";
-      } else {
-        badge.innerHTML = `<i data-lucide="lock" class="w-3 h-3 text-champagneDark"></i><span>Storefront</span>`;
-        lockText.textContent = "Admin";
-      }
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function openPinPrompt(targetTab = null, requiredStartup = false) {
-      state.pendingAdminTab = targetTab;
-      state.pinBuffer = "";
-      $("pinErrorMsg").classList.add("hidden");
-      $("pinCancelBtn").classList.toggle("invisible", requiredStartup);
-      $("pinPromptSubtitle").textContent = requiredStartup ? "Enter Hidden PIN to open POS" : "Enter 4-digit Admin PIN to unlock";
-      renderPinDots();
-      $("pinOverlay").classList.remove("hidden");
-      $("pinOverlay").classList.add("flex");
-      if (requiredStartup) $("appRoot").classList.add("blur-md", "pointer-events-none");
-    }
-    function closePinPrompt() {
-      $("pinOverlay").classList.add("hidden");
-      $("pinOverlay").classList.remove("flex");
-      $("appRoot").classList.remove("blur-md", "pointer-events-none");
-      state.pinBuffer = "";
-    }
-    function renderPinDots() {
-      const dots = $("pinDots").children;
-      for (let i = 0; i < 4; i++) {
-        dots[i].className = i < state.pinBuffer.length
-          ? "w-3.5 h-3.5 rounded-full bg-obsidian border border-obsidian"
-          : "w-3.5 h-3.5 rounded-full border border-obsidian/40 bg-white/80";
-      }
-    }
-    $("pinOverlay").addEventListener("click", (e) => {
-      const k = e.target.closest(".pin-key");
-      if (k) {
-        if (state.pinBuffer.length >= 4) return;
-        state.pinBuffer += k.dataset.pin;
-        renderPinDots();
-        if (state.pinBuffer.length === 4) {
-          if (state.pinBuffer === String(state.settings.adminPin || "9900")) {
-            state.adminUnlocked = true;
-            updateAdminUI();
-            const dest = state.pendingAdminTab;
-            closePinPrompt();
-            showToast("Admin Vault unlocked", "success");
-            if (dest) switchTab(dest);
-          } else {
-            $("pinErrorMsg").classList.remove("hidden");
-            state.pinBuffer = "";
-            setTimeout(renderPinDots, 250);
-          }
-        }
-      }
-    });
-    $("pinBackBtn").addEventListener("click", () => {
-      state.pinBuffer = state.pinBuffer.slice(0, -1);
-      renderPinDots();
-    });
-    $("pinCancelBtn").addEventListener("click", closePinPrompt);
-
-    function toggleAdminLock() {
-      if (state.adminUnlocked) {
-        state.adminUnlocked = false;
-        updateAdminUI();
-        if (["inventory", "estimator", "dashboard", "settings"].includes(state.activeTab)) switchTab("billing");
-        showToast("Admin Vault locked", "info");
-      } else {
-        openPinPrompt(null);
-      }
-    }
-    $("btnBrandPinTrigger").addEventListener("click", toggleAdminLock);
-    $("btnAdminPinHeader").addEventListener("click", toggleAdminLock);
-    $("adminBadge").addEventListener("click", toggleAdminLock);
-
-    // Firebase Sync
-    function updateSyncPill(online, label) {
+    // ==================== OFFLINE-FIRST QUEUE & AUTO-RECONNECT SYNC ENGINE ====================
+    function updateSyncPill() {
       const pill = $("syncStatusPill");
-      pill.className = online
-        ? "inline-flex items-center gap-1 font-medium text-emerald-800"
-        : "inline-flex items-center gap-1 font-medium text-amber-800";
-      pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${online ? "bg-emerald-600" : "bg-amber-600"}"></span> ${esc(label)}`;
+      const qCount = offlineQueue.length;
+      const isOnline = navigator.onLine && fbConnected;
+
+      if (isOnline && qCount === 0) {
+        pill.className = "inline-flex items-center gap-1 font-semibold text-emerald-800 hover:underline";
+        pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span><span>Firebase Live Sync</span>`;
+      } else if (isOnline && qCount > 0) {
+        pill.className = "inline-flex items-center gap-1 font-semibold text-blue-800 hover:underline";
+        pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse"></span><span>Syncing ${qCount} queued...</span>`;
+      } else {
+        pill.className = "inline-flex items-center gap-1 font-semibold text-amber-800 hover:underline";
+        const suffix = qCount > 0 ? `Offline · ${qCount} saved locally` : "Offline Local Mode";
+        pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span><span>${esc(suffix)}</span>`;
+      }
+      if ($("auditQueueBadge")) {
+        $("auditQueueBadge").textContent = qCount > 0 ? `${qCount} pending sync` : "All synced";
+      }
+    }
+
+    function enqueueOfflineOp(op) {
+      offlineQueue.push({ id: "op_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), ...op });
+      saveJSON(LS_QUEUE_KEY, offlineQueue);
+      updateSyncPill();
+    }
+
+    async function flushOfflineQueue(notifyUser = false) {
+      if (isFlushingQueue || offlineQueue.length === 0) {
+        updateSyncPill();
+        return;
+      }
+      if (!navigator.onLine || !db || !fbConnected || !fbSetFn || !fbUpdateFn || !fbRef) {
+        updateSyncPill();
+        return;
+      }
+      isFlushingQueue = true;
+      updateSyncPill();
+      let syncedCount = 0;
+
+      try {
+        while (offlineQueue.length > 0) {
+          if (!navigator.onLine || !fbConnected) break;
+          const op = offlineQueue[0];
+          if (op.kind === "set") {
+            await fbSetFn(fbRef(db, op.path), op.data);
+          } else if (op.kind === "update") {
+            await fbUpdateFn(fbRef(db), op.updates);
+          }
+          offlineQueue.shift();
+          syncedCount++;
+          saveJSON(LS_QUEUE_KEY, offlineQueue);
+        }
+        if (syncedCount > 0) {
+          emitBoundaryEvent("sync-flushed", `Synced ${syncedCount} offline operation(s) to Firebase`);
+          if (notifyUser) showToast(`Internet restored — synced ${syncedCount} offline update(s) to Firebase!`, "success");
+        }
+      } catch (_) {
+        // Keep remaining items safely in queue for next reconnect
+      } finally {
+        isFlushingQueue = false;
+        updateSyncPill();
+      }
+    }
+
+    function persistSet(path, data) {
+      saveLocalState();
+      enqueueOfflineOp({ kind: "set", path, data });
+      flushOfflineQueue(false);
+    }
+
+    function persistUpdate(updatesObj) {
+      saveLocalState();
+      enqueueOfflineOp({ kind: "update", updates: updatesObj });
+      flushOfflineQueue(false);
     }
 
     async function initFirebaseSync() {
-      updateSyncPill(false, "Offline Local Mode");
+      updateSyncPill();
+      if (!navigator.onLine) return;
       try {
         const [{ initializeApp }, dbMod] = await Promise.all([
           import("https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js"),
@@ -1207,17 +1255,27 @@
         fbOnValueFn = dbMod.onValue;
 
         fbOnValueFn(fbRef(db, ".info/connected"), (snap) => {
-          updateSyncPill(Boolean(snap.val()), snap.val() ? "Firebase Live Sync" : "Offline Local Mode");
+          const wasConnected = fbConnected;
+          fbConnected = Boolean(snap.val());
+          updateSyncPill();
+          if (fbConnected) {
+            if (!wasConnected && offlineQueue.length > 0) {
+              flushOfflineQueue(true);
+            } else {
+              flushOfflineQueue(false);
+            }
+          }
         });
+
         fbOnValueFn(fbRef(db, "settings"), (snap) => {
-          if (snap.exists()) {
+          if (snap.exists() && offlineQueue.length === 0) {
             state.settings = { ...DEFAULT_SETTINGS, ...snap.val() };
             saveLocalState();
             applySettingsToUI();
           }
-        }, () => updateSyncPill(false, "Local Mode"));
+        });
         fbOnValueFn(fbRef(db, "inventory"), (snap) => {
-          if (snap.exists() && snap.val() && Object.keys(snap.val()).length > 0) {
+          if (snap.exists() && snap.val() && Object.keys(snap.val()).length > 0 && offlineQueue.length === 0) {
             state.inventory = snap.val();
             saveLocalState();
             renderCategoryPills();
@@ -1228,37 +1286,192 @@
           }
         });
         fbOnValueFn(fbRef(db, "bills"), (snap) => {
-          state.bills = snap.exists() && snap.val() ? snap.val() : {};
-          saveLocalState();
-          updateKhataBadge();
-          if (state.activeTab === "bills") renderBills();
-          if (state.activeTab === "dashboard") renderDashboard();
+          if (offlineQueue.length === 0) {
+            state.bills = snap.exists() && snap.val() ? snap.val() : {};
+            saveLocalState();
+            updateKhataBadge();
+            if (state.activeTab === "bills") renderBills();
+            if (state.activeTab === "dashboard") renderDashboard();
+          }
         });
         fbOnValueFn(fbRef(db, "heldBills"), (snap) => {
-          state.heldBills = snap.exists() && snap.val() ? snap.val() : {};
-          saveLocalState();
-          updateHeldBadge();
+          if (offlineQueue.length === 0) {
+            state.heldBills = snap.exists() && snap.val() ? snap.val() : {};
+            saveLocalState();
+            updateHeldBadge();
+          }
         });
         fbOnValueFn(fbRef(db, "stockLogs"), (snap) => {
-          state.stockLogs = snap.exists() && snap.val() ? snap.val() : {};
-          saveLocalState();
-          if (state.activeTab === "inventory") renderStockLogs();
+          if (offlineQueue.length === 0) {
+            state.stockLogs = snap.exists() && snap.val() ? snap.val() : {};
+            saveLocalState();
+            if (state.activeTab === "inventory") renderStockLogs();
+          }
         });
       } catch (_) {
-        updateSyncPill(false, "Offline Local Mode");
+        fbConnected = false;
+        updateSyncPill();
       }
     }
 
-    async function fbSet(path, data) {
-      saveLocalState();
-      if (!db || !fbSetFn || !fbRef) return;
-      try { await fbSetFn(fbRef(db, path), data); } catch (_) {}
+    // Automatic WiFi / Internet Recovery Listeners
+    window.addEventListener("online", () => {
+      emitBoundaryEvent("network-online", "Internet connection restored");
+      if (!db) {
+        initFirebaseSync();
+      } else {
+        flushOfflineQueue(true);
+      }
+      updateSyncPill();
+    });
+    window.addEventListener("offline", () => {
+      fbConnected = false;
+      emitBoundaryEvent("network-offline", "Internet lost — switched to Offline Queue mode");
+      updateSyncPill();
+      showToast("WiFi/Internet lost — bills will save locally & auto-sync when back online!", "info");
+    });
+    $("syncStatusPill").addEventListener("click", () => {
+      if (!navigator.onLine) {
+        showToast(`Currently offline (${offlineQueue.length} saved locally). Will auto-sync when internet returns.`, "info");
+      } else if (!db) {
+        initFirebaseSync();
+        showToast("Reconnecting to Firebase...", "info");
+      } else {
+        flushOfflineQueue(true);
+        showToast(offlineQueue.length === 0 ? "All data is synced with Firebase!" : "Syncing queued updates...", "success");
+      }
+    });
+
+    // ==================== ADMIN PIN SECURITY (RATE LIMIT + AUTO-LOCK) ====================
+    function updateAdminUI() {
+      const badge = $("adminBadge");
+      const lockText = $("adminLockBtnText");
+      if (state.adminUnlocked) {
+        badge.innerHTML = `<i data-lucide="unlock" class="w-3 h-3 text-emerald-700"></i><span>Admin Open</span>`;
+        lockText.textContent = "Lock";
+      } else {
+        badge.innerHTML = `<i data-lucide="lock" class="w-3 h-3 text-champagneDark"></i><span>Storefront</span>`;
+        lockText.textContent = "Admin";
+      }
+      if (window.lucide) lucide.createIcons();
     }
-    async function fbUpdate(updatesObj) {
-      saveLocalState();
-      if (!db || !fbUpdateFn || !fbRef) return;
-      try { await fbUpdateFn(fbRef(db), updatesObj); } catch (_) {}
+
+    function requireAdmin(callback, promptText = "Enter 4-digit Admin PIN to unlock") {
+      if (state.adminUnlocked) {
+        state.lastAdminActivity = Date.now();
+        callback();
+        return;
+      }
+      openPinPrompt(callback, false, promptText);
     }
+
+    function openPinPrompt(onSuccess = null, requiredStartup = false, subtitle = "Enter 4-digit Admin PIN to unlock") {
+      state.pendingAdminAction = onSuccess;
+      state.pinBuffer = "";
+      $("pinErrorMsg").classList.add("hidden");
+      $("pinCancelBtn").classList.toggle("invisible", requiredStartup);
+      $("pinPromptSubtitle").textContent = requiredStartup ? "Enter Hidden PIN to open POS" : subtitle;
+      renderPinDots();
+      $("pinOverlay").classList.remove("hidden");
+      $("pinOverlay").classList.add("flex");
+      if (requiredStartup) $("appRoot").classList.add("blur-md", "pointer-events-none");
+    }
+
+    function closePinPrompt() {
+      $("pinOverlay").classList.add("hidden");
+      $("pinOverlay").classList.remove("flex");
+      $("appRoot").classList.remove("blur-md", "pointer-events-none");
+      state.pinBuffer = "";
+    }
+
+    function renderPinDots() {
+      const dots = $("pinDots").children;
+      for (let i = 0; i < 4; i++) {
+        dots[i].className = i < state.pinBuffer.length
+          ? "w-3.5 h-3.5 rounded-full bg-obsidian border border-obsidian"
+          : "w-3.5 h-3.5 rounded-full border border-obsidian/40 bg-white/80";
+      }
+    }
+
+    $("pinOverlay").addEventListener("click", (e) => {
+      const k = e.target.closest(".pin-key");
+      if (!k) return;
+      const now = Date.now();
+      if (now < state.pinLockedUntil) {
+        const secs = Math.ceil((state.pinLockedUntil - now) / 1000);
+        $("pinErrorMsg").textContent = `Too many wrong attempts. Try again in ${secs}s.`;
+        $("pinErrorMsg").classList.remove("hidden");
+        return;
+      }
+      if (state.pinBuffer.length >= 4) return;
+      state.pinBuffer += k.dataset.pin;
+      renderPinDots();
+      if (state.pinBuffer.length === 4) {
+        if (state.pinBuffer === String(state.settings.adminPin || "9900")) {
+          state.adminUnlocked = true;
+          state.pinFailCount = 0;
+          state.lastAdminActivity = Date.now();
+          updateAdminUI();
+          emitBoundaryEvent("admin-unlocked", "Admin vault unlocked via PIN");
+          const action = state.pendingAdminAction;
+          state.pendingAdminAction = null;
+          closePinPrompt();
+          showToast("Admin Vault unlocked", "success");
+          if (typeof action === "function") action();
+          else if (typeof action === "string") switchTab(action);
+        } else {
+          state.pinFailCount++;
+          if (state.pinFailCount >= 5) {
+            state.pinLockedUntil = Date.now() + 30000;
+            state.pinFailCount = 0;
+            emitBoundaryEvent("admin-lockout", "5 failed PIN attempts — 30s security lockout");
+            $("pinErrorMsg").textContent = "5 failed attempts. Locked for 30 seconds.";
+          } else {
+            $("pinErrorMsg").textContent = `Incorrect PIN (${5 - state.pinFailCount} tries left).`;
+          }
+          $("pinErrorMsg").classList.remove("hidden");
+          state.pinBuffer = "";
+          setTimeout(renderPinDots, 250);
+        }
+      }
+    });
+    $("pinBackBtn").addEventListener("click", () => {
+      state.pinBuffer = state.pinBuffer.slice(0, -1);
+      renderPinDots();
+    });
+    $("pinCancelBtn").addEventListener("click", closePinPrompt);
+
+    function toggleAdminLock() {
+      if (state.adminUnlocked) {
+        state.adminUnlocked = false;
+        updateAdminUI();
+        emitBoundaryEvent("admin-locked", "Admin vault locked manually");
+        if (["inventory", "estimator", "dashboard", "settings"].includes(state.activeTab)) switchTab("billing");
+        showToast("Admin Vault locked", "info");
+      } else {
+        openPinPrompt(null);
+      }
+    }
+    $("btnBrandPinTrigger").addEventListener("click", toggleAdminLock);
+    $("btnAdminPinHeader").addEventListener("click", toggleAdminLock);
+    $("adminBadge").addEventListener("click", toggleAdminLock);
+
+    // Auto-lock Admin on inactivity
+    ["click", "keydown", "touchstart"].forEach((ev) => {
+      document.addEventListener(ev, () => {
+        if (state.adminUnlocked) state.lastAdminActivity = Date.now();
+      }, { passive: true });
+    });
+    setInterval(() => {
+      const mins = Number(state.settings.autoLockMin || 0);
+      if (state.adminUnlocked && mins > 0 && Date.now() - state.lastAdminActivity > mins * 60000) {
+        state.adminUnlocked = false;
+        updateAdminUI();
+        emitBoundaryEvent("admin-autolock", `Auto-locked after ${mins}m inactivity`);
+        if (["inventory", "estimator", "dashboard", "settings"].includes(state.activeTab)) switchTab("billing");
+        showToast("Admin auto-locked for security", "info");
+      }
+    }, 30000);
 
     function compressImageFile(file, maxDim = 260) {
       return new Promise((resolve, reject) => {
@@ -1285,7 +1498,7 @@
     function switchTab(tabName) {
       const targetBtn = document.querySelector(`.nav-tab-btn[data-tab="${tabName}"]`);
       if (targetBtn?.dataset.admin === "1" && !state.adminUnlocked) {
-        openPinPrompt(tabName);
+        openPinPrompt(() => switchTab(tabName));
         return;
       }
       state.activeTab = tabName;
@@ -1301,7 +1514,7 @@
       if (tabName === "inventory") { renderInventoryTable(); renderStockLogs(); }
       if (tabName === "estimator") renderEstimator();
       if (tabName === "bills") renderBills();
-      if (tabName === "dashboard") renderDashboard();
+      if (tabName === "dashboard") { renderDashboard(); renderAuditLogs(); }
       if (tabName === "settings") applySettingsToUI();
       if (window.lucide) lucide.createIcons();
     }
@@ -1387,8 +1600,7 @@
 
     $("posCatalogGrid").addEventListener("click", (e) => {
       const btn = e.target.closest(".btn-add-cart");
-      if (!btn) return;
-      addItemToCart(btn.dataset.addId);
+      if (btn) addItemToCart(btn.dataset.addId);
     });
 
     function addItemToCart(itemId) {
@@ -1402,7 +1614,6 @@
       renderCatalog();
     }
 
-    // Barcode / Quick Enter Add from Search
     $("posSearchInput").addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
         const q = state.searchQuery.trim().toLowerCase();
@@ -1510,7 +1721,6 @@
       $("summaryGrandTotal").textContent = fmtINR(t.grandTotal);
       $("mobileCartFloatLabel").textContent = `Bill (${state.cart.length}) · ${fmtINR(t.grandTotal)}`;
 
-      // Cash Return Calculation
       const given = Number($("billCashGiven").value || 0);
       const ret = given > 0 ? Math.max(0, Math.round((given - t.grandTotal) * 100) / 100) : 0;
       $("cashReturnVal").textContent = fmtINR(ret);
@@ -1560,7 +1770,7 @@
         state.cart[idx].image = b64;
         if (state.inventory[state.cart[idx].id]) {
           state.inventory[state.cart[idx].id].image = b64;
-          fbSet(`inventory/${state.cart[idx].id}/image`, b64);
+          persistSet(`inventory/${state.cart[idx].id}/image`, b64);
         }
         renderCart();
         renderCatalog();
@@ -1661,7 +1871,7 @@
         cart: JSON.parse(JSON.stringify(state.cart)),
         heldAt: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })
       };
-      fbSet(`heldBills/${holdId}`, state.heldBills[holdId]);
+      persistSet(`heldBills/${holdId}`, state.heldBills[holdId]);
       clearActiveBill(false);
       updateHeldBadge();
       showToast(`Bill held: ${label}`, "success");
@@ -1704,7 +1914,7 @@
           $("billDiscountType").value = h.discountType || "flat";
           $("billGstPreset").value = h.gstPreset || "0";
           delete state.heldBills[h.id];
-          fbSet(`heldBills/${h.id}`, null);
+          persistSet(`heldBills/${h.id}`, null);
           updateHeldBadge();
           renderCart();
           renderCatalog();
@@ -1715,14 +1925,13 @@
       $("modalContent").querySelectorAll(".btn-del-hold").forEach((b) => {
         b.addEventListener("click", () => {
           delete state.heldBills[b.dataset.delHold];
-          fbSet(`heldBills/${b.dataset.delHold}`, null);
+          persistSet(`heldBills/${b.dataset.delHold}`, null);
           updateHeldBadge();
           showHeldBillsModal();
         });
       });
     }
 
-    // Complete Reset of Active Counter Bill (Fixes lingering fields on Save!)
     function clearActiveBill(notify = true) {
       state.cart = [];
       $("billCustomerName").value = "";
@@ -1798,7 +2007,7 @@
       };
     }
 
-    // Thermal Receipt HTML Builder (55mm / 85mm / A4) with UPI QR + Developer Web Scanner + Credit
+    // Thermal Receipt HTML Builder (55mm / 85mm / A4)
     function buildReceiptHTML(bill, forcedPaperSize = null) {
       const pSize = forcedPaperSize || bill.paperSize || "85mm";
       const sizeClass = pSize === "55mm" ? "receipt-55" : pSize === "A4" ? "receipt-A4" : "receipt-85";
@@ -1861,115 +2070,177 @@
         </div>`;
     }
 
-    // Generate Shareable PNG Receipt Image (Includes Exact UPI QR + Developer Web Scanner + Credit)
-    function downloadBillAsPng(bill) {
-      const w = 440;
-      const itemRows = bill.items.length;
-      const h = 460 + itemRows * 24 + (bill.discount > 0 ? 20 : 0) + (bill.gstEnabled ? 20 : 0);
-      const canvas = document.createElement("canvas");
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext("2d");
+    // Build High-Res PNG Receipt Image Blob (Includes Exact-Amount UPI Scanner QR + Developed by @syedzeeshaanali07, NO web link)
+    function buildBillPngBlob(bill) {
+      return new Promise((resolve) => {
+        const w = 440;
+        const itemRows = bill.items.length;
+        const h = 420 + itemRows * 24 + (bill.discount > 0 ? 20 : 0) + (bill.gstEnabled ? 20 : 0);
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
 
-      ctx.fillStyle = "#FFFFFF";
-      ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = "#141413";
-      ctx.textAlign = "center";
-      let y = 32;
-
-      ctx.font = "bold 20px Georgia, serif";
-      ctx.fillText(state.settings.storeName, w / 2, y); y += 18;
-      ctx.font = "12px monospace";
-      ctx.fillText(state.settings.address || "", w / 2, y); y += 16;
-      ctx.fillText(`Ph: ${state.settings.phone}`, w / 2, y); y += 16;
-
-      ctx.strokeStyle = "#333333";
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath(); ctx.moveTo(20, y); ctx.lineTo(w - 20, y); ctx.stroke(); y += 18;
-
-      ctx.textAlign = "left";
-      ctx.font = "bold 12px monospace";
-      ctx.fillText(`Bill: ${bill.billNumber}`, 20, y);
-      ctx.textAlign = "right";
-      ctx.fillText(`${bill.orderDate} ${bill.orderTime}`, w - 20, y); y += 18;
-
-      ctx.textAlign = "left";
-      ctx.font = "12px monospace";
-      ctx.fillText(`Customer: ${bill.customerName}`, 20, y); y += 16;
-      ctx.fillText(`Payment: ${bill.paymentMode} (${bill.paymentStatus})`, 20, y); y += 14;
-
-      ctx.beginPath(); ctx.moveTo(20, y); ctx.lineTo(w - 20, y); ctx.stroke(); y += 18;
-
-      ctx.font = "bold 12px monospace";
-      ctx.fillText("Item", 20, y);
-      ctx.textAlign = "right";
-      ctx.fillText("Qty", 270, y);
-      ctx.fillText("Rate", 340, y);
-      ctx.fillText("Amt", w - 20, y); y += 16;
-
-      ctx.font = "12px monospace";
-      for (const it of bill.items) {
-        ctx.textAlign = "left";
-        const nm = it.name.length > 26 ? it.name.slice(0, 25) + "…" : it.name;
-        ctx.fillText(nm, 20, y);
-        ctx.textAlign = "right";
-        ctx.fillText(String(it.qty), 270, y);
-        ctx.fillText(String(it.price), 340, y);
-        ctx.fillText(String((it.qty * it.price).toFixed(0)), w - 20, y);
-        y += 22;
-      }
-
-      ctx.beginPath(); ctx.moveTo(20, y - 6); ctx.lineTo(w - 20, y - 6); ctx.stroke(); y += 14;
-
-      if (bill.discount > 0) {
-        ctx.textAlign = "left"; ctx.fillText("Discount", 20, y);
-        ctx.textAlign = "right"; ctx.fillText(`-${fmtINR(bill.discount)}`, w - 20, y); y += 18;
-      }
-      if (bill.gstEnabled) {
-        ctx.textAlign = "left"; ctx.fillText(`GST (${bill.gstRate}%)`, 20, y);
-        ctx.textAlign = "right"; ctx.fillText(fmtINR(bill.gstAmount), w - 20, y); y += 18;
-      }
-
-      ctx.font = "bold 16px monospace";
-      ctx.textAlign = "left"; ctx.fillText("GRAND TOTAL", 20, y + 4);
-      ctx.textAlign = "right"; ctx.fillText(fmtINR(bill.grandTotal), w - 20, y + 4); y += 22;
-
-      ctx.beginPath(); ctx.moveTo(20, y); ctx.lineTo(w - 20, y); ctx.stroke(); y += 18;
-
-      const upiAmt = bill.paymentMode === "Split" ? Number(bill.upiAmount || 0) : Number(bill.grandTotal || 0);
-      const upiSrc = upiAmt > 0 ? makeUpiQrDataUrl(upiAmt, bill.billNumber) : "";
-
-      const drawQrAndFinish = (upiImg, devImg) => {
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = "#141413";
         ctx.textAlign = "center";
-        if (upiImg) {
-          ctx.font = "bold 12px monospace";
-          ctx.fillText(`SCAN UPI · EXACT ${fmtINR(upiAmt)}`, w / 2, y); y += 8;
-          ctx.drawImage(upiImg, (w - 110) / 2, y, 110, 110); y += 124;
-        }
-        if (devImg) {
-          ctx.drawImage(devImg, (w - 72) / 2, y, 72, 72); y += 86;
-        }
+        let y = 32;
+
+        ctx.font = "bold 20px Georgia, serif";
+        ctx.fillText(state.settings.storeName, w / 2, y); y += 18;
+        ctx.font = "12px monospace";
+        ctx.fillText(state.settings.address || "", w / 2, y); y += 16;
+        ctx.fillText(`Ph: ${state.settings.phone}`, w / 2, y); y += 16;
+
+        ctx.strokeStyle = "#333333";
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(20, y); ctx.lineTo(w - 20, y); ctx.stroke(); y += 18;
+
+        ctx.textAlign = "left";
         ctx.font = "bold 12px monospace";
-        ctx.fillText(DEV_CREDIT_TEXT, w / 2, y);
+        ctx.fillText(`Bill: ${bill.billNumber}`, 20, y);
+        ctx.textAlign = "right";
+        ctx.fillText(`${bill.orderDate} ${bill.orderTime}`, w - 20, y); y += 18;
 
-        const a = document.createElement("a");
-        a.href = canvas.toDataURL("image/png");
-        a.download = `${bill.billNumber || "Baba99-Bill"}.png`;
-        a.click();
-        showToast("Receipt PNG (with UPI & Web QR) downloaded", "success");
-      };
+        ctx.textAlign = "left";
+        ctx.font = "12px monospace";
+        ctx.fillText(`Customer: ${bill.customerName}`, 20, y); y += 16;
+        ctx.fillText(`Payment: ${bill.paymentMode} (${bill.paymentStatus})`, 20, y); y += 14;
 
-      const loadImg = (src) => new Promise((res) => {
-        if (!src) return res(null);
+        ctx.beginPath(); ctx.moveTo(20, y); ctx.lineTo(w - 20, y); ctx.stroke(); y += 18;
+
+        ctx.font = "bold 12px monospace";
+        ctx.fillText("Item", 20, y);
+        ctx.textAlign = "right";
+        ctx.fillText("Qty", 270, y);
+        ctx.fillText("Rate", 340, y);
+        ctx.fillText("Amt", w - 20, y); y += 16;
+
+        ctx.font = "12px monospace";
+        for (const it of bill.items) {
+          ctx.textAlign = "left";
+          const nm = it.name.length > 26 ? it.name.slice(0, 25) + "…" : it.name;
+          ctx.fillText(nm, 20, y);
+          ctx.textAlign = "right";
+          ctx.fillText(String(it.qty), 270, y);
+          ctx.fillText(String(it.price), 340, y);
+          ctx.fillText(String((it.qty * it.price).toFixed(0)), w - 20, y);
+          y += 22;
+        }
+
+        ctx.beginPath(); ctx.moveTo(20, y - 6); ctx.lineTo(w - 20, y - 6); ctx.stroke(); y += 14;
+
+        if (bill.discount > 0) {
+          ctx.textAlign = "left"; ctx.fillText("Discount", 20, y);
+          ctx.textAlign = "right"; ctx.fillText(`-${fmtINR(bill.discount)}`, w - 20, y); y += 18;
+        }
+        if (bill.gstEnabled) {
+          ctx.textAlign = "left"; ctx.fillText(`GST (${bill.gstRate}%)`, 20, y);
+          ctx.textAlign = "right"; ctx.fillText(fmtINR(bill.gstAmount), w - 20, y); y += 18;
+        }
+
+        ctx.font = "bold 16px monospace";
+        ctx.textAlign = "left"; ctx.fillText("GRAND TOTAL", 20, y + 4);
+        ctx.textAlign = "right"; ctx.fillText(fmtINR(bill.grandTotal), w - 20, y + 4); y += 22;
+
+        ctx.beginPath(); ctx.moveTo(20, y); ctx.lineTo(w - 20, y); ctx.stroke(); y += 18;
+
+        const upiAmt = bill.paymentMode === "Split" ? Number(bill.upiAmount || 0) : Number(bill.grandTotal || 0);
+        const upiSrc = upiAmt > 0 ? makeUpiQrDataUrl(upiAmt, bill.billNumber) : "";
+
+        const finish = (upiImg) => {
+          ctx.textAlign = "center";
+          if (upiImg) {
+            ctx.font = "bold 13px monospace";
+            ctx.fillText(`SCAN & PAY UPI · EXACT ${fmtINR(upiAmt)}`, w / 2, y); y += 14;
+            ctx.font = "11px monospace";
+            ctx.fillText(state.settings.upiId || "", w / 2, y); y += 8;
+            ctx.drawImage(upiImg, (w - 140) / 2, y, 140, 140); y += 156;
+          }
+          ctx.font = "12px monospace";
+          ctx.fillText("Thank you for shopping!", w / 2, y); y += 20;
+          ctx.font = "bold 12px monospace";
+          ctx.fillText(DEV_CREDIT_TEXT, w / 2, y);
+
+          canvas.toBlob((blob) => resolve({ blob, dataUrl: canvas.toDataURL("image/png") }), "image/png");
+        };
+
+        if (!upiSrc) return finish(null);
         const im = new Image();
-        im.onload = () => res(im);
-        im.onerror = () => res(null);
-        im.src = src;
+        im.onload = () => finish(im);
+        im.onerror = () => finish(null);
+        im.src = upiSrc;
       });
-      Promise.all([loadImg(upiSrc), loadImg(DEV_QR_SRC)]).then(([u, d]) => drawQrAndFinish(u, d));
     }
 
-    // Live Bill Preview Modal (Before Saving, with Live 55mm / 85mm / A4 Switcher!)
+    // WHATSAPP OPTION 1: Direct WhatsApp Text + Exact UPI Pay Link & Scannable Amount QR Link (NO developer web link!)
+    function buildWhatsAppBillText(bill) {
+      const upiScanAmt = bill.paymentMode === "Split" ? Number(bill.upiAmount || 0) : Number(bill.grandTotal || 0);
+      const upiUri = upiScanAmt > 0 ? buildUpiUri(upiScanAmt, bill.billNumber) : "";
+      const qrScannerLink = upiUri
+        ? `https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=${encodeURIComponent(upiUri)}`
+        : "";
+
+      return [
+        `*${state.settings.storeName}*`,
+        `${state.settings.address} | Ph: ${state.settings.phone}`,
+        `Bill No: *${bill.billNumber}* | ${bill.orderDate} ${bill.orderTime}`,
+        `Customer: ${bill.customerName}`,
+        `━━━━━━━━━━━━━━━━━━`,
+        ...bill.items.map((i) => `• ${i.name} × ${i.qty} = ₹${(i.qty * i.price).toFixed(0)}`),
+        `━━━━━━━━━━━━━━━━━━`,
+        bill.discount > 0 ? `Discount: -₹${bill.discount}` : null,
+        bill.gstEnabled ? `GST (${bill.gstRate}%): ₹${bill.gstAmount}` : null,
+        `*NET PAYABLE: ₹${bill.grandTotal}*`,
+        `Payment: ${bill.paymentMode} · ${bill.paymentStatus}`,
+        upiScanAmt > 0 ? `\n💳 *Pay Exact ₹${upiScanAmt} via UPI:*\n${upiUri}` : null,
+        qrScannerLink ? `\n📲 *Tap to View Exact ₹${upiScanAmt} Payment QR Scanner:*\n${qrScannerLink}` : null,
+        `\nThank you for shopping with us!`,
+        `━━━━━━━━━━━━━━━━━━`,
+        `${DEV_CREDIT_TEXT}`
+      ].filter(Boolean).join("\n");
+    }
+
+    function shareBillWhatsAppText(bill) {
+      const text = buildWhatsAppBillText(bill);
+      const cleanPhone = String(bill.customerPhone || "").replace(/\D/g, "");
+      const waTarget = cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone;
+      const url = waTarget
+        ? `https://wa.me/${waTarget}?text=${encodeURIComponent(text)}`
+        : `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener");
+    }
+
+    // WHATSAPP OPTION 2: Share Actual Bill Image (with Exact-Amount Payment QR Scanner) via Native Share / Download + WhatsApp
+    async function shareBillWhatsAppQrImage(bill) {
+      const { blob, dataUrl } = await buildBillPngBlob(bill);
+      const fileName = `${bill.billNumber || "Baba99-Bill"}-QR.png`;
+      const text = buildWhatsAppBillText(bill);
+
+      if (blob && navigator.canShare) {
+        try {
+          const file = new File([blob], fileName, { type: "image/png" });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: `${state.settings.storeName} — ${bill.billNumber}`, text });
+            showToast("Shared Bill QR Image!", "success");
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      // Desktop fallback: download PNG with exact UPI QR + open WhatsApp chat ready to attach
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = fileName;
+      a.click();
+      shareBillWhatsAppText(bill);
+      showToast("Saved QR Bill PNG & opened WhatsApp — attach the downloaded image!", "success");
+    }
+
+    // Live Bill Preview Modal (Switch 55mm / 85mm / A4 Before or After Saving)
     function openBillPreviewModal(bill, isDraft = true) {
       let currentPaper = bill.paperSize || state.paperSize || "85mm";
 
@@ -1979,8 +2250,8 @@
           <div class="p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-obsidian/10 pb-3">
               <div>
-                <h3 class="font-editorial text-2xl font-semibold">${isDraft ? "Live Bill Preview" : `Receipt — ${esc(bill.billNumber)}`}</h3>
-                <p class="text-xs text-charcoal/70">Switch thermal roll width below before printing.</p>
+                <h3 class="font-editorial text-2xl font-semibold">${isDraft ? "Live Bill Preview" : `Saved Receipt — ${esc(bill.billNumber)}`}</h3>
+                <p class="text-xs text-charcoal/70">Select 55mm, 85mm, or A4 roll width below.</p>
               </div>
               <div class="flex items-center gap-1.5">
                 ${["85mm", "55mm", "A4"].map((sz) => `<button type="button" data-prev-size="${sz}" class="prev-size-btn px-3 py-1 rounded-full text-xs font-bold ${currentPaper === sz ? "bg-emerald-800 text-white" : "bg-white border border-obsidian/15 text-charcoal"}">${sz}</button>`).join("")}
@@ -1991,18 +2262,21 @@
               <div class="border border-hairline shadow-md bg-white">${html}</div>
             </div>
             <div class="flex flex-wrap gap-2 justify-end">
-              <button id="mDownloadPng" type="button" class="px-3.5 py-2 rounded-xl border border-obsidian/15 bg-white hover:bg-ivory text-obsidian text-xs font-semibold inline-flex items-center gap-1.5">
-                <i data-lucide="image" class="w-4 h-4 text-champagneDark"></i> Save Bill PNG (with QR)
+              <button id="mWaQrImg" type="button" class="px-3.5 py-2 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 text-xs font-bold inline-flex items-center gap-1.5">
+                <i data-lucide="qr-code" class="w-4 h-4"></i> WA QR Image
               </button>
-              <button id="mWaSend" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold inline-flex items-center gap-1.5">
-                <i data-lucide="message-circle" class="w-4 h-4"></i> Send WhatsApp + UPI Link
+              <button id="mWaSend" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold inline-flex items-center gap-1.5">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> WA Text + UPI Link
               </button>
               ${isDraft ? `
+                <button id="mSaveOnlyNow" type="button" class="px-3.5 py-2 rounded-xl bg-theme-accent text-white text-xs font-bold inline-flex items-center gap-1.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-champagne"></i> Save Only
+                </button>
                 <button id="mSavePrintNow" type="button" class="btn-primary-cta px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shadow">
-                  <i data-lucide="printer" class="w-4 h-4"></i> Save, Clear &amp; Print (${currentPaper})
+                  <i data-lucide="printer" class="w-4 h-4"></i> Save &amp; Print (${currentPaper})
                 </button>` : `
-                <button id="mPrintNow" type="button" class="px-4 py-2 rounded-xl bg-theme-accent text-white text-xs font-bold inline-flex items-center gap-1.5 shadow">
-                  <i data-lucide="printer" class="w-4 h-4 text-champagne"></i> Print (${currentPaper})
+                <button id="mPrintNow" type="button" class="btn-primary-cta px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shadow">
+                  <i data-lucide="printer" class="w-4 h-4"></i> Print Now (${currentPaper})
                 </button>`}
             </div>
           </div>`);
@@ -2015,17 +2289,15 @@
             renderModalBody();
           });
         });
-        $("mDownloadPng").addEventListener("click", () => downloadBillAsPng({ ...bill, paperSize: currentPaper }));
-        $("mWaSend").addEventListener("click", () => shareBillWhatsApp({ ...bill, paperSize: currentPaper }));
+        $("mWaQrImg").addEventListener("click", () => shareBillWhatsAppQrImage({ ...bill, paperSize: currentPaper }));
+        $("mWaSend").addEventListener("click", () => shareBillWhatsAppText({ ...bill, paperSize: currentPaper }));
         if (isDraft) {
-          $("mSavePrintNow").addEventListener("click", () => {
-            closeModal();
-            saveAndPrintBill();
-          });
+          $("mSaveOnlyNow").addEventListener("click", () => { closeModal(); commitBill({ printNow: false, forceKhata: false }); });
+          $("mSavePrintNow").addEventListener("click", () => { closeModal(); commitBill({ printNow: true, forceKhata: false }); });
         } else {
           $("mPrintNow").addEventListener("click", () => {
             $("printArea").innerHTML = buildReceiptHTML(bill, currentPaper);
-            setTimeout(() => window.print(), 180);
+            window.print();
           });
         }
       };
@@ -2037,8 +2309,8 @@
       openBillPreviewModal(buildDraftBillObject(), true);
     });
 
-    // Save, Deduct Stock, Clear Bill & Print
-    async function saveAndPrintBill(forceKhata = false) {
+    // SYNCHRONOUS-GESTURE SAVE & PRINT / SAVE ONLY (Fixes Print Dialog Blocked After Await!)
+    function commitBill({ printNow = true, forceKhata = false } = {}) {
       if (state.cart.length === 0) { showToast("Add at least one item before saving", "error"); return; }
       if (forceKhata && !$("billCustomerName").value.trim()) {
         showToast("Enter Customer Name before billing into Khata", "error");
@@ -2073,65 +2345,43 @@
         }
       }
 
-      await fbUpdate(updates);
+      // 1. Immediately persist locally & enqueue Firebase sync (works offline & online!)
+      persistUpdate(updates);
+      emitBoundaryEvent("bill-saved", `${billNum} · ${fmtINR(billObj.grandTotal)} (${billObj.paymentMode}/${billObj.paymentStatus})`);
       updateKhataBadge();
 
-      // Clear active bill immediately so counter is fresh for next customer!
+      // 2. Immediately clear the counter bill for the next customer
       clearActiveBill(false);
 
-      // Render thermal receipt & trigger print
-      $("printArea").innerHTML = buildReceiptHTML(billObj, billObj.paperSize);
-      openBillPreviewModal(billObj, false);
-
-      if ($("billAutoWhatsApp")?.checked && billObj.customerPhone) {
-        shareBillWhatsApp(billObj);
+      // 3. Populate print area & trigger print synchronously inside click gesture if requested
+      if (printNow) {
+        $("printArea").innerHTML = buildReceiptHTML(billObj, billObj.paperSize);
+        openBillPreviewModal(billObj, false);
+        window.print();
       }
 
-      setTimeout(() => window.print(), 280);
-      showToast(forceKhata ? `Saved ${billNum} into Khata & cleared counter` : `Saved ${billNum}, deducted stock & cleared bill`, billObj.paymentStatus === "Failed" ? "error" : "success");
+      // 4. Optional Auto-WhatsApp when customer phone is provided
+      if ($("billAutoWhatsApp")?.checked && billObj.customerPhone) {
+        shareBillWhatsAppText(billObj);
+      }
+
+      const offlineTag = (!navigator.onLine || !fbConnected) ? " (Saved Offline — will auto-sync)" : "";
+      showToast(
+        forceKhata ? `Saved ${billNum} into Khata${offlineTag}` : printNow ? `Saved & Printed ${billNum}${offlineTag}` : `Saved ${billNum} & cleared counter${offlineTag}`,
+        billObj.paymentStatus === "Failed" ? "error" : "success"
+      );
     }
 
-    // WhatsApp Share with 1-Tap Exact-Amount UPI Pay Link + Scannable QR Link + Developer Credit
-    function shareBillWhatsApp(bill) {
-      const upiScanAmt = bill.paymentMode === "Split" ? Number(bill.upiAmount || 0) : Number(bill.grandTotal || 0);
-      const upiUri = upiScanAmt > 0 ? buildUpiUri(upiScanAmt, bill.billNumber) : "";
-      const qrImageLink = upiUri
-        ? `https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=${encodeURIComponent(upiUri)}`
-        : "";
-
-      const lines = [
-        `*${state.settings.storeName}*`,
-        `${state.settings.address} | Ph: ${state.settings.phone}`,
-        `Bill No: *${bill.billNumber}* | ${bill.orderDate} ${bill.orderTime}`,
-        `Customer: ${bill.customerName}`,
-        `━━━━━━━━━━━━━━━━━━`,
-        ...bill.items.map((i) => `• ${i.name} × ${i.qty} = ₹${(i.qty * i.price).toFixed(0)}`),
-        `━━━━━━━━━━━━━━━━━━`,
-        bill.discount > 0 ? `Discount: -₹${bill.discount}` : null,
-        bill.gstEnabled ? `GST (${bill.gstRate}%): ₹${bill.gstAmount}` : null,
-        `*NET PAYABLE: ₹${bill.grandTotal}*`,
-        `Payment: ${bill.paymentMode} · ${bill.paymentStatus}`,
-        upiScanAmt > 0 ? `\n💳 *Tap to Pay Exact ₹${upiScanAmt} via UPI:*\n${upiUri}` : null,
-        qrImageLink ? `\n📲 *Tap to Open Exact ₹${upiScanAmt} UPI QR Scanner:*\n${qrImageLink}` : null,
-        `\nThank you for shopping with us!`,
-        `━━━━━━━━━━━━━━━━━━`,
-        `⚡ *${DEV_CREDIT_TEXT}*`,
-        `🌐 Web: ${DEV_PORTFOLIO_URL}`
-      ].filter(Boolean).join("\n");
-
-      const cleanPhone = String(bill.customerPhone || "").replace(/\D/g, "");
-      const waTarget = cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone;
-      const url = waTarget
-        ? `https://wa.me/${waTarget}?text=${encodeURIComponent(lines)}`
-        : `https://wa.me/?text=${encodeURIComponent(lines)}`;
-      window.open(url, "_blank", "noopener");
-    }
-
-    $("btnSaveAndPrint").addEventListener("click", () => saveAndPrintBill(false));
-    $("btnBillIntoKhata").addEventListener("click", () => saveAndPrintBill(true));
+    $("btnSaveAndPrint").addEventListener("click", () => commitBill({ printNow: true, forceKhata: false }));
+    $("btnSaveOnly").addEventListener("click", () => commitBill({ printNow: false, forceKhata: false }));
+    $("btnBillIntoKhata").addEventListener("click", () => commitBill({ printNow: true, forceKhata: true }));
     $("btnWhatsAppShare").addEventListener("click", () => {
       if (state.cart.length === 0) { showToast("Add items to share bill on WhatsApp", "error"); return; }
-      shareBillWhatsApp(buildDraftBillObject({ billNumber: "DRAFT" }));
+      shareBillWhatsAppText(buildDraftBillObject({ billNumber: "DRAFT" }));
+    });
+    $("btnWhatsAppQrImage").addEventListener("click", () => {
+      if (state.cart.length === 0) { showToast("Add items to generate QR Bill Image", "error"); return; }
+      shareBillWhatsAppQrImage(buildDraftBillObject({ billNumber: "DRAFT" }));
     });
 
     $("btnPreviewUpiQr").addEventListener("click", () => {
@@ -2152,6 +2402,92 @@
         </div>`);
       $("mCloseQr").addEventListener("click", closeModal);
     });
+
+    // ==================== DAILY BILLS & DAILY DASHBOARD CLEARANCE (PIN-PROTECTED + AUTO-BACKUP) ====================
+    function openDailyClearanceModal(scopeLabel = "Today's Bills & Dashboard") {
+      requireAdmin(() => {
+        const targetDate = $("ordersDateFilter")?.value || todayStr();
+        const allBills = Object.values(state.bills || {});
+        const todayBills = allBills.filter((b) => b.orderDate === targetDate);
+        const todayPaid = todayBills.filter((b) => b.paymentStatus !== "Khata" && b.paymentStatus !== "Pending");
+        const todayRev = todayBills.reduce((s, b) => s + Number(b.grandTotal || 0), 0);
+
+        openModal(`
+          <div class="p-6 space-y-4 max-w-lg mx-auto">
+            <div class="flex items-center justify-between border-b border-obsidian/10 pb-3">
+              <div>
+                <h3 class="font-editorial text-2xl font-bold text-red-800">Daily Clearance — ${esc(scopeLabel)}</h3>
+                <p class="text-xs text-charcoal/75">Date: <strong>${esc(targetDate)}</strong> · ${todayBills.length} bills · Total ${fmtINR(todayRev)}</p>
+              </div>
+              <button id="mCloseClr" aria-label="Close" class="p-1.5 rounded-xl hover:bg-ivory"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200 text-xs text-amber-950 space-y-1.5">
+              <p class="font-bold flex items-center gap-1.5"><i data-lucide="shield-alert" class="w-4 h-4"></i> Safe Backup-First Clearance</p>
+              <p>Before clearing, this will automatically download today's <strong>Daily Excel (.csv)</strong> and <strong>Full JSON Backup</strong> so your accounting records stay safe. Inventory stock levels are NEVER deleted.</p>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <label class="flex items-center gap-2 cursor-pointer font-medium">
+                <input id="clrKeepKhata" type="checkbox" checked class="w-4 h-4 accent-emerald-700 rounded" />
+                <span>Keep unpaid <strong>Khata / Pending</strong> bills safe (recommended)</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer font-medium">
+                <input id="clrAutoBackup" type="checkbox" checked class="w-4 h-4 accent-obsidian rounded" />
+                <span>Auto-download Daily Excel + JSON Backup before clearing</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+              <button id="mRunClearToday" type="button" class="py-2.5 px-3 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold">
+                Clear ${esc(targetDate)} Bills (${todayPaid.length}/${todayBills.length})
+              </button>
+              <button id="mRunClearAll" type="button" class="py-2.5 px-3 rounded-xl border border-red-300 bg-red-50 hover:bg-red-100 text-red-900 text-xs font-bold">
+                Reset ALL Dashboard Bills (${allBills.length})
+              </button>
+            </div>
+          </div>`);
+
+        $("mCloseClr").addEventListener("click", closeModal);
+
+        const executeClear = (clearAll) => {
+          const keepKhata = $("clrKeepKhata").checked;
+          if ($("clrAutoBackup").checked) {
+            downloadDailyExcel(targetDate);
+            exportJsonBackup();
+          }
+          const updates = {};
+          let removed = 0;
+          for (const [id, b] of Object.entries(state.bills || {})) {
+            const matchesDate = clearAll || b.orderDate === targetDate;
+            const isProtectedKhata = keepKhata && (b.paymentStatus === "Khata" || b.paymentStatus === "Pending");
+            if (matchesDate && !isProtectedKhata) {
+              delete state.bills[id];
+              updates[`bills/${id}`] = null;
+              removed++;
+            }
+          }
+          if (removed === 0) {
+            showToast("No matching bills to clear.", "info");
+            closeModal();
+            return;
+          }
+          persistUpdate(updates);
+          emitBoundaryEvent("daily-clearance", `Cleared ${removed} bill(s) (${clearAll ? "All" : targetDate}, keepKhata=${keepKhata})`);
+          updateKhataBadge();
+          if (state.activeTab === "bills") renderBills();
+          if (state.activeTab === "dashboard") renderDashboard();
+          closeModal();
+          showToast(`Cleared ${removed} bill(s) & synced cleanly!`, "success");
+        };
+
+        $("mRunClearToday").addEventListener("click", () => executeClear(false));
+        $("mRunClearAll").addEventListener("click", () => executeClear(true));
+      }, "Enter Admin PIN to authorize Daily Clearance");
+    }
+
+    $("btnClearDailyBills").addEventListener("click", () => openDailyClearanceModal("Daily Bills"));
+    $("btnClearDashboardDaily").addEventListener("click", () => openDailyClearanceModal("Daily Dashboard"));
 
     // Quick Add Single Item
     function showAddItemModal(addToBillDefault = true) {
@@ -2216,7 +2552,7 @@
           updatedAt: new Date().toISOString()
         };
         state.inventory[id] = item;
-        await fbSet(`inventory/${id}`, item);
+        persistSet(`inventory/${id}`, item);
         renderCategoryPills();
         renderCatalog();
         if ($("newItemAddToBill").checked) addItemToCart(id);
@@ -2276,7 +2612,7 @@
         const lines = $("bulkTextarea").value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
         $("bulkCountBadge").textContent = `${lines.length} items detected`;
       });
-      $("mBulkRun").addEventListener("click", async () => {
+      $("mBulkRun").addEventListener("click", () => {
         const lines = $("bulkTextarea").value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
         if (lines.length === 0) { showToast("Paste at least one item", "error"); return; }
         const defCat = $("bulkCat").value;
@@ -2302,7 +2638,7 @@
           updates[`inventory/${id}`] = item;
           baseIdx++;
         }
-        await fbUpdate(updates);
+        persistUpdate(updates);
         renderCategoryPills();
         renderCatalog();
         renderInventoryTable();
@@ -2371,7 +2707,7 @@
         const field = pe.dataset.field;
         const val = Math.max(0, Number(pe.value || 0));
         state.inventory[id][field] = val;
-        await fbSet(`inventory/${id}/${field}`, val);
+        persistSet(`inventory/${id}/${field}`, val);
         renderInventoryTable();
         renderCatalog();
         showToast("Price updated live", "success");
@@ -2379,7 +2715,7 @@
         const id = ph.dataset.id;
         const b64 = await compressImageFile(ph.files[0]);
         state.inventory[id].image = b64;
-        await fbSet(`inventory/${id}/image`, b64);
+        persistSet(`inventory/${id}/image`, b64);
         renderInventoryTable();
         renderCatalog();
         showToast("Item picture saved", "success");
@@ -2411,7 +2747,7 @@
           </div>
         </div>`);
       $("mCancelAdj").addEventListener("click", closeModal);
-      $("mSaveAdj").addEventListener("click", async () => {
+      $("mSaveAdj").addEventListener("click", () => {
         const qty = Math.max(1, Number($("adjQty").value || 1));
         const before = Number(item.stock || 0);
         const after = dir === "IN" ? before + qty : Math.max(0, before - qty);
@@ -2419,7 +2755,7 @@
         const logId = `log_${Date.now()}_${item.id}`;
         const logEntry = { id: logId, itemId: item.id, itemName: item.name, type: dir, qty, before, after, reason: $("adjReason").value.trim() || dir, timestamp: new Date().toISOString() };
         state.stockLogs[logId] = logEntry;
-        await fbUpdate({ [`inventory/${item.id}/stock`]: after, [`stockLogs/${logId}`]: logEntry });
+        persistUpdate({ [`inventory/${item.id}/stock`]: after, [`stockLogs/${logId}`]: logEntry });
         renderInventoryTable();
         renderStockLogs();
         renderCatalog();
@@ -2443,9 +2779,9 @@
           </tr>`).join("");
     }
 
-    $("btnInvSeedFirebase").addEventListener("click", async () => {
-      await fbUpdate({ inventory: state.inventory, settings: state.settings });
-      showToast("All items & settings synced to Firebase!", "success");
+    $("btnInvSeedFirebase").addEventListener("click", () => {
+      persistUpdate({ inventory: state.inventory, settings: state.settings });
+      showToast("All items & settings queued/synced to Firebase!", "success");
     });
 
     function exportJsonBackup() {
@@ -2530,7 +2866,7 @@
       recalcLotProfit();
     });
 
-    // Saved Bills Tab (Includes Khata Filter, Bill Search, PNG, Reprint, WhatsApp & Void Return)
+    // Saved Bills Tab
     function renderBills() {
       const sq = ($("ordersSearchFilter").value || "").trim().toLowerCase();
       const df = $("ordersDateFilter").value;
@@ -2563,21 +2899,22 @@
                 ${["Paid", "Khata", "Pending", "Failed"].map((s) => `<option value="${s}" ${b.paymentStatus === s ? "selected" : ""}>${s}</option>`).join("")}
               </select>
             </div>
-            <div class="grid grid-cols-3 gap-1.5 pt-2 border-t border-obsidian/10">
-              <button data-reprint="${esc(b.id)}" class="btn-ord-reprint py-1.5 rounded-xl bg-theme-accent text-white text-xs font-semibold">Preview/Print</button>
-              <button data-wa="${esc(b.id)}" class="btn-ord-wa py-1.5 rounded-xl border border-emerald-700/25 bg-emerald-50 text-emerald-900 text-xs font-semibold">WhatsApp</button>
-              <button data-void="${esc(b.id)}" class="btn-ord-void py-1.5 rounded-xl border border-red-200 bg-red-50 text-red-800 text-xs font-semibold">Return/Void</button>
+            <div class="grid grid-cols-4 gap-1.5 pt-2 border-t border-obsidian/10">
+              <button data-reprint="${esc(b.id)}" class="btn-ord-reprint py-1.5 rounded-xl bg-theme-accent text-white text-[11px] font-semibold">Print</button>
+              <button data-wa="${esc(b.id)}" class="btn-ord-wa py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-semibold">WA Bill</button>
+              <button data-waimg="${esc(b.id)}" class="btn-ord-waimg py-1.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-950 text-[11px] font-semibold">QR Img</button>
+              <button data-void="${esc(b.id)}" class="btn-ord-void py-1.5 rounded-xl border border-red-200 bg-red-50 text-red-800 text-[11px] font-semibold">Void</button>
             </div>
           </div>`).join("");
     }
     $("ordersSearchFilter").addEventListener("input", renderBills);
     $("ordersDateFilter").addEventListener("change", renderBills);
     $("ordersPayStatusFilter").addEventListener("change", renderBills);
-    $("ordersListContainer").addEventListener("change", async (e) => {
+    $("ordersListContainer").addEventListener("change", (e) => {
       const sel = e.target.closest(".ord-pay-sel");
       if (!sel) return;
       state.bills[sel.dataset.billId].paymentStatus = sel.value;
-      await fbSet(`bills/${sel.dataset.billId}/paymentStatus`, sel.value);
+      persistSet(`bills/${sel.dataset.billId}/paymentStatus`, sel.value);
       updateKhataBadge();
       renderBills();
       showToast("Payment status updated", "success");
@@ -2585,51 +2922,56 @@
     $("ordersListContainer").addEventListener("click", (e) => {
       const rp = e.target.closest(".btn-ord-reprint");
       const wa = e.target.closest(".btn-ord-wa");
+      const waimg = e.target.closest(".btn-ord-waimg");
       const vd = e.target.closest(".btn-ord-void");
       if (rp) openBillPreviewModal(state.bills[rp.dataset.reprint], false);
-      if (wa) shareBillWhatsApp(state.bills[wa.dataset.wa]);
+      if (wa) shareBillWhatsAppText(state.bills[wa.dataset.wa]);
+      if (waimg) shareBillWhatsAppQrImage(state.bills[waimg.dataset.waimg]);
       if (vd) {
         const bill = state.bills[vd.dataset.void];
         if (!bill) return;
-        openModal(`
-          <div class="p-6 space-y-4 max-w-sm mx-auto text-center">
-            <h3 class="font-editorial text-2xl font-semibold text-red-800">Void &amp; Restock Bill?</h3>
-            <p class="text-xs text-charcoal/80">This will delete <strong>${esc(bill.billNumber)}</strong> (${fmtINR(bill.grandTotal)}) and automatically return all ${bill.items?.length || 0} items back into inventory.</p>
-            <div class="flex gap-2 justify-center pt-2">
-              <button id="mCancelVoid" class="px-4 py-2 rounded-xl border border-obsidian/15 bg-white text-xs font-semibold">Cancel</button>
-              <button id="mConfirmVoid" class="px-4 py-2 rounded-xl bg-red-700 text-white text-xs font-bold">Void &amp; Restore Stock</button>
-            </div>
-          </div>`);
-        $("mCancelVoid").addEventListener("click", closeModal);
-        $("mConfirmVoid").addEventListener("click", async () => {
-          const updates = { [`bills/${bill.id}`]: null };
-          for (const line of bill.items || []) {
-            const inv = state.inventory[line.id];
-            if (inv) {
-              const before = Number(inv.stock || 0);
-              const after = before + Number(line.qty || 0);
-              inv.stock = after;
-              updates[`inventory/${line.id}/stock`] = after;
-              const logId = `log_${Date.now()}_ret_${line.id}`;
-              const entry = { id: logId, itemId: line.id, itemName: line.name, type: "IN", qty: Number(line.qty), before, after, reason: `Return Void ${bill.billNumber}`, timestamp: new Date().toISOString() };
-              state.stockLogs[logId] = entry;
-              updates[`stockLogs/${logId}`] = entry;
+        requireAdmin(() => {
+          openModal(`
+            <div class="p-6 space-y-4 max-w-sm mx-auto text-center">
+              <h3 class="font-editorial text-2xl font-semibold text-red-800">Void &amp; Restock Bill?</h3>
+              <p class="text-xs text-charcoal/80">This will delete <strong>${esc(bill.billNumber)}</strong> (${fmtINR(bill.grandTotal)}) and automatically return all ${bill.items?.length || 0} items back into inventory.</p>
+              <div class="flex gap-2 justify-center pt-2">
+                <button id="mCancelVoid" class="px-4 py-2 rounded-xl border border-obsidian/15 bg-white text-xs font-semibold">Cancel</button>
+                <button id="mConfirmVoid" class="px-4 py-2 rounded-xl bg-red-700 text-white text-xs font-bold">Void &amp; Restore Stock</button>
+              </div>
+            </div>`);
+          $("mCancelVoid").addEventListener("click", closeModal);
+          $("mConfirmVoid").addEventListener("click", () => {
+            const updates = { [`bills/${bill.id}`]: null };
+            for (const line of bill.items || []) {
+              const inv = state.inventory[line.id];
+              if (inv) {
+                const before = Number(inv.stock || 0);
+                const after = before + Number(line.qty || 0);
+                inv.stock = after;
+                updates[`inventory/${line.id}/stock`] = after;
+                const logId = `log_${Date.now()}_ret_${line.id}`;
+                const entry = { id: logId, itemId: line.id, itemName: line.name, type: "IN", qty: Number(line.qty), before, after, reason: `Return Void ${bill.billNumber}`, timestamp: new Date().toISOString() };
+                state.stockLogs[logId] = entry;
+                updates[`stockLogs/${logId}`] = entry;
+              }
             }
-          }
-          delete state.bills[bill.id];
-          await fbUpdate(updates);
-          updateKhataBadge();
-          renderBills();
-          renderCatalog();
-          closeModal();
-          showToast(`Voided ${bill.billNumber} & restored stock`, "success");
-        });
+            delete state.bills[bill.id];
+            persistUpdate(updates);
+            emitBoundaryEvent("bill-voided", `Voided ${bill.billNumber} (${fmtINR(bill.grandTotal)}) & restored stock`);
+            updateKhataBadge();
+            renderBills();
+            renderCatalog();
+            closeModal();
+            showToast(`Voided ${bill.billNumber} & restored stock`, "success");
+          });
+        }, "Enter Admin PIN to Void Bill");
       }
     });
 
     // Daily Excel (.csv) Download
-    function downloadDailyExcel() {
-      const targetDate = $("ordersDateFilter")?.value || todayStr();
+    function downloadDailyExcel(explicitDate = null) {
+      const targetDate = explicitDate || $("ordersDateFilter")?.value || todayStr();
       const bills = Object.values(state.bills || {}).filter((b) => !targetDate || b.orderDate === targetDate);
       const rows = [["Bill No", "Date", "Time", "Customer", "Phone", "Payment Mode", "Payment Status", "Cash", "UPI", "Discount", "GST", "Grand Total", "Est Profit"]];
       for (const b of bills) {
@@ -2643,8 +2985,8 @@
       a.click();
       showToast("Daily Excel (.csv) downloaded", "success");
     }
-    $("btnQuickExcelTop").addEventListener("click", downloadDailyExcel);
-    $("btnOrdersExportExcel").addEventListener("click", downloadDailyExcel);
+    $("btnQuickExcelTop").addEventListener("click", () => downloadDailyExcel());
+    $("btnOrdersExportExcel").addEventListener("click", () => downloadDailyExcel());
     $("btnDashDownloadBackup").addEventListener("click", () => {
       downloadDailyExcel();
       exportJsonBackup();
@@ -2676,7 +3018,7 @@
           <div class="receipt-dashed"></div>
           <div style="text-align:center; font-size:0.84em; font-weight:bold;">${DEV_CREDIT_TEXT}</div>
         </div>`;
-      setTimeout(() => window.print(), 180);
+      window.print();
     });
 
     // Executive Dashboard
@@ -2753,6 +3095,20 @@
       });
     }
 
+    function renderAuditLogs() {
+      const body = $("auditLogBody");
+      if (!body) return;
+      body.innerHTML = auditLogs.length === 0
+        ? `<tr><td colspan="3" class="py-4 text-center text-charcoal/65">No security or sync events yet.</td></tr>`
+        : auditLogs.slice(0, 25).map((a) => `
+          <tr>
+            <td class="py-1.5 px-2 text-charcoal/70 whitespace-nowrap">${esc((a.timestamp || "").slice(0, 19).replace("T", " "))}</td>
+            <td class="py-1.5 px-2 font-bold text-obsidian whitespace-nowrap">${esc(a.type)}</td>
+            <td class="py-1.5 px-2 text-charcoal/85">${esc(a.detail)}</td>
+          </tr>`).join("");
+      updateSyncPill();
+    }
+
     // Settings
     function applySettingsToUI() {
       document.body.dataset.theme = state.settings.theme || "ivory";
@@ -2765,6 +3121,7 @@
       $("setTheme").value = state.settings.theme || "ivory";
       setPaperSizeUI(state.settings.paperSize || "85mm");
       $("setAdminPin").value = state.settings.adminPin || "9900";
+      $("setAutoLockMin").value = state.settings.autoLockMin ?? 15;
       $("setGstin").value = state.settings.gstin || "";
       $("setAddress").value = state.settings.address || "";
       $("setPinOnStartup").checked = Boolean(state.settings.pinOnStartup);
@@ -2773,7 +3130,7 @@
       $("billGstPreset").value = state.settings.gstEnabled ? "12-exclusive" : "0";
     }
 
-    $("btnSaveSettings").addEventListener("click", async () => {
+    $("btnSaveSettings").addEventListener("click", () => {
       const pin = $("setAdminPin").value.replace(/\D/g, "").slice(0, 4);
       if (pin.length !== 4) { showToast("Admin PIN must be 4 digits", "error"); return; }
       state.settings = {
@@ -2784,13 +3141,15 @@
         paperSize: $("setPaperSize").value,
         theme: $("setTheme").value,
         adminPin: pin,
+        autoLockMin: Math.max(0, Number($("setAutoLockMin").value || 0)),
         gstin: $("setGstin").value.trim().toUpperCase(),
         address: $("setAddress").value.trim(),
         pinOnStartup: $("setPinOnStartup").checked,
         autoExcelDaily: $("setAutoExcel").checked,
         gstEnabled: $("setGstDefault").checked
       };
-      await fbSet("settings", state.settings);
+      persistSet("settings", state.settings);
+      emitBoundaryEvent("settings-updated", `Updated store settings (theme=${state.settings.theme}, paper=${state.settings.paperSize})`);
       applySettingsToUI();
       showToast("Settings saved & synced", "success");
     });
@@ -2804,9 +3163,10 @@
             <button id="mCloseSup" aria-label="Close" class="p-1.5 rounded-xl hover:bg-ivory"><i data-lucide="x" class="w-5 h-5"></i></button>
           </div>
           <div class="space-y-2 text-xs text-charcoal/85">
-            <p><strong>Hidden Admin PIN:</strong> Tap the <strong>99</strong> badge or <strong>Admin</strong> button to unlock Stock, Bulk 100+ Import, Profit Calculator, Dashboard &amp; Settings (Default PIN: <code>9900</code>).</p>
-            <p><strong>Keyboard Shortcuts:</strong> <kbd class="px-1.5 py-0.5 bg-white rounded border">F2</kbd> Search/Barcode · <kbd class="px-1.5 py-0.5 bg-white rounded border">F4/F8</kbd> Hold Bill · <kbd class="px-1.5 py-0.5 bg-white rounded border">F6</kbd> Preview Bill · <kbd class="px-1.5 py-0.5 bg-white rounded border">F9</kbd> Clear &amp; Print</p>
-            <p><strong>WhatsApp &amp; Thermal Receipts:</strong> Both printed receipts and WhatsApp bills include exact-amount UPI QR/links plus the Developer Web Scanner and <strong>${DEV_CREDIT_TEXT}</strong>.</p>
+            <p><strong>Hidden Admin PIN:</strong> Tap <strong>99</strong> or <strong>Admin</strong> to unlock Stock, Profit, Dashboard, Settings &amp; Daily Clearance (Default PIN: <code>9900</code>; 5 wrong tries triggers a 30s lockout).</p>
+            <p><strong>Offline Auto-Sync:</strong> If WiFi/internet drops, all bills and stock updates save locally and automatically sync to Firebase when internet returns.</p>
+            <p><strong>Keyboard Shortcuts:</strong> <kbd class="px-1.5 py-0.5 bg-white rounded border">F2</kbd> Search · <kbd class="px-1.5 py-0.5 bg-white rounded border">F4/F8</kbd> Hold · <kbd class="px-1.5 py-0.5 bg-white rounded border">F6</kbd> Preview · <kbd class="px-1.5 py-0.5 bg-white rounded border">F9</kbd> Save &amp; Print · <kbd class="px-1.5 py-0.5 bg-white rounded border">F10</kbd> Save Only</p>
+            <p><strong>WhatsApp Billing:</strong> Use <strong>WA Bill</strong> (text + exact UPI pay &amp; QR link) or <strong>WA QR Img</strong> (shareable bill PNG with exact UPI scanner). Footer shows only <strong>${DEV_CREDIT_TEXT}</strong>.</p>
           </div>
           <div class="flex gap-2">
             <a href="https://wa.me/919032208086?text=${encodeURIComponent("Hello @syedzeeshaanali07, need support for Baba 99 Store POS")}" target="_blank" rel="noopener" class="flex-1 py-2.5 rounded-xl bg-emerald-700 text-white text-xs font-semibold text-center">WhatsApp @syedzeeshaanali07</a>
@@ -2826,7 +3186,8 @@
       if (e.key === "F2") { e.preventDefault(); switchTab("billing"); $("posSearchInput").focus(); }
       if (e.key === "F4" || e.key === "F8") { e.preventDefault(); holdCurrentBill(); }
       if (e.key === "F6") { e.preventDefault(); $("btnPreviewBill").click(); }
-      if (e.key === "F9") { e.preventDefault(); saveAndPrintBill(false); }
+      if (e.key === "F9") { e.preventDefault(); commitBill({ printNow: true, forceKhata: false }); }
+      if (e.key === "F10") { e.preventDefault(); commitBill({ printNow: false, forceKhata: false }); }
       if (e.key === "Escape") { closeModal(); }
     });
 
@@ -2861,10 +3222,10 @@
         </div>`);
       $("mCloseKhata").addEventListener("click", closeModal);
       $("modalContent").querySelectorAll(".btn-khata-paid").forEach((btn) => {
-        btn.addEventListener("click", async () => {
+        btn.addEventListener("click", () => {
           const id = btn.dataset.khataPaid;
           state.bills[id].paymentStatus = "Paid";
-          await fbSet(`bills/${id}/paymentStatus`, "Paid");
+          persistSet(`bills/${id}/paymentStatus`, "Paid");
           updateKhataBadge();
           showToast("Khata marked Paid", "success");
           $("btnKhataLedgerTop").click();
@@ -2874,7 +3235,7 @@
         btn.addEventListener("click", () => openBillPreviewModal(state.bills[btn.dataset.khataPrint], false));
       });
       $("modalContent").querySelectorAll(".btn-khata-wa").forEach((btn) => {
-        btn.addEventListener("click", () => shareBillWhatsApp(state.bills[btn.dataset.khataWa]));
+        btn.addEventListener("click", () => shareBillWhatsAppText(state.bills[btn.dataset.khataWa]));
       });
     });
 
